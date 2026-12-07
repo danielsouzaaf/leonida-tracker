@@ -37,7 +37,7 @@ type Input = {
   categories: unknown
   locations: unknown
   removed: unknown
-  categoryKeys: string[]
+  categoryKeys: string[] | 'all'
 }
 
 function requireUnique(values: string[], label: string) {
@@ -103,13 +103,17 @@ export function importOpenGta6Map(input: Input) {
     locations.map(({ id }) => id),
     'ID de local',
   )
-  const keys = z.array(sourceId).min(1).parse(input.categoryKeys).sort()
-  const selected = requireUnique(keys, 'Categoria selecionada')
-
-  const categories = kinds.filter(
-    ({ key, group, pinnable }) =>
-      selected.has(key) && group === 'Collectibles' && pinnable,
+  const eligible = kinds.filter(
+    ({ group, pinnable }) => group === 'Collectibles' && pinnable,
   )
+  const sourceKinds = new Set(locations.map(({ kind }) => kind))
+  const categoryKeys =
+    input.categoryKeys === 'all'
+      ? eligible.filter(({ key }) => sourceKinds.has(key)).map(({ key }) => key)
+      : input.categoryKeys
+  const keys = z.array(sourceId).min(1).parse(categoryKeys).sort()
+  const selected = requireUnique(keys, 'Categoria selecionada')
+  const categories = eligible.filter(({ key }) => selected.has(key))
   if (categories.length !== selected.size) {
     throw new Error(
       'Selecione apenas categorias de colecionáveis marcáveis declaradas na fonte.',

@@ -505,7 +505,7 @@ Acceptance criteria:
 - Origem documentada.
 - Nenhum dado demonstrativo apresentado como real.
 
-Concluída com um recorte de 326 itens de duas categorias e a camada comunitária YANIS V18. A sobreposição foi inspecionada em seis pontos. Por decisão do projeto, a conferência individual em jogo foi dispensada para a liberação inicial. O mapa informa que as posições comunitárias podem ser corrigidas. Correções de posição preservam o ID de origem e o progresso local. Consulte a [auditoria de fontes](docs/DATA_SOURCES.md#auditoria-do-candidato-de-produção).
+Concluída com a camada comunitária YANIS V18. O recorte inicial de 326 registros foi ampliado para todos os 2.463 registros nas 14 categorias marcáveis de colecionáveis com pontos na revisão consultada. Os IDs dos 326 registros iniciais foram preservados. A sobreposição foi inspecionada em seis pontos. Por decisão do projeto, a conferência individual em jogo foi dispensada para a liberação inicial. O mapa informa que as posições comunitárias podem ser corrigidas. Correções de posição preservam o ID de origem e o progresso local. Consulte a [auditoria de fontes](docs/DATA_SOURCES.md#auditoria-do-candidato-de-produção).
 
 ### Phase 6 — Mobile and performance
 

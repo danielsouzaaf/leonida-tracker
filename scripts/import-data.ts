@@ -7,7 +7,7 @@ const [, , revision, directory, ...categoryKeys] = process.argv
 try {
   if (!revision || !directory || !categoryKeys.length) {
     throw new Error(
-      'Uso: npm run --silent import:data -- <SHA> <diretório-fonte> <categoria> [...categorias]',
+      'Uso: npm run --silent import:data -- <SHA> <diretório-fonte> [--all | <categoria> [...categorias]]',
     )
   }
 
@@ -20,7 +20,10 @@ try {
     categories: read('categories'),
     locations: read('locations'),
     removed: read('removed'),
-    categoryKeys,
+    categoryKeys:
+      categoryKeys.length === 1 && categoryKeys[0] === '--all'
+        ? 'all'
+        : categoryKeys,
   })
 
   console.error(

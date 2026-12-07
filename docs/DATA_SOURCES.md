@@ -1,6 +1,6 @@
 # Fontes de dados e mapa
 
-A investigação começou em 6 de dezembro de 2026. O aplicativo usa um recorte comunitário de mensagens em garrafas e meteoritos. A [fixture demonstrativa](../tests/fixtures/demo-dataset.json) serve aos testes. A auditoria abaixo registra as verificações da camada e a decisão de aceitar posições comunitárias sujeitas a correções.
+A investigação começou em 6 de dezembro de 2026. O aplicativo usa todos os registros nas categorias marcáveis de colecionáveis da revisão documentada do Open GTA 6 Map. A [fixture demonstrativa](../tests/fixtures/demo-dataset.json) serve aos testes. A auditoria abaixo registra as verificações da camada e a decisão de aceitar posições comunitárias sujeitas a correções.
 
 | Fonte | Disponibilidade, formato e identificação | Permissão e decisão |
 | --- | --- | --- |
@@ -61,9 +61,13 @@ A comparação numérica com o NeonBay favorece a ordem nordeste do Open GTA 6 M
 
 Para Key Lento há um [vídeo público de Postmode](https://www.youtube.com/watch?v=gOQGanj5iMg), com [índice das coletas por tempo](https://gta6tldr.com/video/gOQGanj5iMg/all-6-bottled-notes-locations-in-shoeless-keys) e [descrições das ilhas e dos números das garrafas](https://gta6bugs.com/easter-eggs/messages-in-bottles-shoeless-keys). A referência reforça a presença da coleção na região. Os números da narrativa, a ordem do vídeo e os IDs da fonte não devem ser tratados como equivalentes automaticamente. A conferência ainda precisa associar a imagem do mapa em jogo ao objeto coletado. Para a amostra ao norte, falta evidência vinculada ao barco virado de `meteorite-043`. O par de Capri não exige investigação de duplicidade por proximidade. Essa evidência pode vir de capturas ou vídeos públicos que mostrem a posição e a coleta.
 
-### Recorte em uso
+### Catálogo em uso
 
-O catálogo ativo está em [src/data/collectibles.json](../src/data/collectibles.json) e conserva os IDs e coordenadas dos 326 registros importados. Por decisão do projeto, a conferência individual em jogo foi dispensada para a liberação inicial. As posições são comunitárias e corrigíveis. Para corrigir uma localização, registrar a evidência e a alteração, atualizar a versão do dataset e preservar o ID do colecionável. O progresso é vinculado ao ID, independente da posição. IDs da demonstração continuam preservados nos backups, fora dos contadores do novo catálogo.
+O catálogo ativo está em [src/data/collectibles.json](../src/data/collectibles.json). Ele contém **2.463 registros em 14 categorias** marcáveis do grupo `Collectibles` na [revisão fefde14](https://github.com/fbritoferreira/gta6/tree/fefde14c996b9592da3d68903b14982ef083363b/public/data). A categoria `kenton` estava declarada sem registros próprios; os pontos de tesouros e descobertas subaquáticas incluídos na fonte aparecem nas respectivas categorias. Serviços, atividades e outros pontos de interesse ficam fora do catálogo de colecionáveis.
+
+Os 326 registros do recorte inicial mantêm os mesmos IDs e coordenadas. Todos os 2.463 pontos cabem na cobertura da imagem. A auditoria marcou três pares para revisão (cartas, pacotes escondidos e veículos); cada registro foi mantido com seu próprio ID. Os contadores representam registros da fonte e podem incluir locais alternativos de um mesmo item no jogo.
+
+Por decisão do projeto, a conferência individual em jogo foi dispensada para a liberação inicial. As posições são comunitárias e corrigíveis. Para corrigir uma localização, registrar a evidência e a alteração, atualizar a versão do dataset e preservar o ID do colecionável. O progresso é vinculado ao ID, independente da posição. IDs da demonstração continuam preservados nos backups, fora dos contadores do catálogo.
 
 A camada local é um mosaico YANIS V18, © 2025–2026 GTADB.ORG e colaboradores, sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) conforme o [LICENSE-DATA da revisão](https://github.com/rolux/gtadb.org/blob/2e9e194b497d7a1a7da4f2288c1065dc0b913e80/LICENSE-DATA). Foram usados os JPEGs do zoom 2, linhas 2 a 12 e colunas 2 a 9, da revisão `2e9e194b497d7a1a7da4f2288c1065dc0b913e80`. O mosaico foi recortado em `[640, 640, 2520, 3200]` pixels para excluir o painel de referência e codificado em WebP (1880 × 2560). Cada unidade interna equivale a quatro pixels do zoom 2. Os limites da imagem são `x = 160…630` e `y = 160…800`. O download da camada e do catálogo ocorre a partir do próprio aplicativo, que exibe os créditos das duas fontes.
 
@@ -72,6 +76,6 @@ A camada local é um mosaico YANIS V18, © 2025–2026 GTADB.ORG e colaboradores
 Reúna `categories.json`, `locations.json` e `removed.json` da mesma revisão em um diretório local. O importador lê esses arquivos e envia o JSON candidato para a saída padrão e os alertas para a saída de erro. Mantenha a saída fora dos assets da aplicação enquanto a revisão estiver pendente.
 
 ```sh
-npm run --silent import:data -- fefde14c996b9592da3d68903b14982ef083363b /caminho/da/fonte bottle meteorite > /tmp/leonida-candidate.json
+npm run --silent import:data -- fefde14c996b9592da3d68903b14982ef083363b /caminho/da/fonte --all > /tmp/leonida-candidate.json
 npm run validate:data -- /tmp/leonida-candidate.json
 ```

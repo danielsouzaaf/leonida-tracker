@@ -132,3 +132,23 @@ it('keeps nearby and coincident meteorites with distinct IDs without a proximity
     importOpenGta6Map({ ...importInput, locations: [meteorite, meteorite] }),
   ).toThrow('ID de local duplicado')
 })
+
+it('imports all populated collectible categories while excluding generic places', () => {
+  const extra = { ...categories.kinds[0], key: 'extra' }
+  const empty = { ...categories.kinds[0], key: 'empty' }
+  const second = { ...point, id: 'synthetic-02', kind: 'extra' }
+  const { dataset } = importOpenGta6Map({
+    ...input,
+    categories: { kinds: [...categories.kinds, extra, empty] },
+    locations: [point, service, second],
+    categoryKeys: 'all',
+  })
+  expect(dataset.categories.map(({ id }) => id)).toEqual([
+    'open-gta6-map:fixture',
+    'open-gta6-map:extra',
+  ])
+  expect(dataset.collectibles.map(({ sourceId }) => sourceId)).toEqual([
+    'synthetic-01',
+    'synthetic-02',
+  ])
+})

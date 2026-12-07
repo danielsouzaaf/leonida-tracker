@@ -47,7 +47,7 @@ test('marks, restores, filters, unmarks and undoes a checklist item', async ({
   const hide = page.getByRole('checkbox', { name: 'Ocultar coletados' })
   await hide.check()
   await expect(item).toHaveCount(0)
-  await expect(progress).toHaveAttribute('max', '326')
+  await expect(progress).toHaveAttribute('max', '2463')
   await hide.uncheck()
 
   const search = page.getByRole('searchbox', { name: 'Buscar colecionáveis' })
@@ -65,7 +65,7 @@ test('marks, restores, filters, unmarks and undoes a checklist item', async ({
   await expect(
     page.getByText('Nenhum item corresponde aos filtros.'),
   ).toBeVisible()
-  await expect(progress).toHaveAttribute('max', '326')
+  await expect(progress).toHaveAttribute('max', '2463')
 })
 
 test('uses mobile sheets and restores filters and the viewport', async ({
@@ -217,4 +217,31 @@ test('keeps demonstration progress when a real collectible is marked', async ({
     'demo-item-1',
     'open-gta6-map:message-bottle-002',
   ])
+})
+
+test('finds and locates a card in the expanded community catalog', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Checklist', exact: true }).click()
+  await expect(
+    page.getByRole('checkbox', { name: 'Collectible cards', exact: true }),
+  ).toBeChecked()
+  await page
+    .getByRole('searchbox', { name: 'Buscar colecionáveis' })
+    .fill('card-americas-next-top-hooker-001')
+  const item = "America's Next Top Hooker card: Bambi"
+  await page.getByRole('checkbox', { name: item, exact: true }).check()
+  await expect(
+    page.getByRole('progressbar', { name: 'Progresso geral' }),
+  ).toHaveAttribute('value', '1')
+  await page
+    .getByRole('button', { name: `Localizar ${item} no mapa`, exact: true })
+    .click()
+  await expect(
+    page.getByRole('heading', { name: item, exact: true }),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Desmarcar como coletado' }),
+  ).toBeVisible()
 })
