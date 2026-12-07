@@ -1,8 +1,10 @@
 import { expect, it } from 'vitest'
-import demo from '../../../tests/fixtures/demo-dataset.json'
+import fixture from '../../../tests/fixtures/demo-dataset.json'
+import { datasetSchema } from '../../schemas/dataset'
 import { getProgress } from '../progress/model'
 import { getChecklist } from './model'
 
+const demo = datasetSchema.parse(fixture)
 const filters = { query: '', categoryIds: null, hideCollected: false }
 const collected = {
   'demo-item-1': {

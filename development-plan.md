@@ -489,13 +489,13 @@ Implementação e verificações locais concluídas. A importação valida e mos
 
 ### Phase 5 — Production dataset
 
-- [ ] Implementar adaptadores das fontes aprovadas.
-- [ ] Normalizar categorias.
-- [ ] Normalizar coordenadas.
-- [ ] Validar dados.
-- [ ] Detectar duplicidades.
-- [ ] Gerar metadata do dataset.
-- [ ] Adicionar atribuições e licenças.
+- [x] Implementar adaptadores das fontes aprovadas.
+- [x] Normalizar categorias.
+- [x] Normalizar coordenadas.
+- [x] Validar dados.
+- [x] Detectar duplicidades.
+- [x] Gerar metadata do dataset.
+- [x] Adicionar atribuições e licenças.
 - [ ] Validar localizações no mapa.
 
 Acceptance criteria:
@@ -504,6 +504,8 @@ Acceptance criteria:
 - IDs estáveis.
 - Origem documentada.
 - Nenhum dado demonstrativo apresentado como real.
+
+O adaptador do Open GTA 6 Map e a validação local estão implementados. A auditoria gerou um candidato com 326 registros de duas categorias. A camada YANIS V18 tem licenciamento declarado e cobertura de grade para o recorte. A aprovação depende da calibração visual, da conferência de uma amostra em jogo e da revisão de possíveis duplicatas. A aplicação ainda usa a fixture demonstrativa. Consulte a [auditoria de fontes](docs/DATA_SOURCES.md#auditoria-do-candidato-de-produção).
 
 ### Phase 6 — Mobile and performance
 

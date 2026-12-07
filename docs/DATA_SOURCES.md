@@ -27,3 +27,24 @@ O formato interno usa `{ x, y }`, com origem no canto superior esquerdo, `x` par
 3. Validar finitude e limites das coordenadas, categorias referenciadas e unicidade de IDs. Revisar coincidências de categoria, nome ou proximidade manualmente antes de consolidar registros. Dois itens podem ocupar o mesmo ponto.
 4. Conferir, em regiões distintas, uma amostra de pontos com IDs rastreáveis no jogo e na camada escolhida. Registrar pontos de referência e discrepâncias antes de aprovar o dataset. A orientação foi conferida por documentação. A precisão em jogo, a calibração com uma camada redistribuível, a cobertura por categoria e a auditoria integral de IDs e duplicatas seguem pendentes.
 5. Gerar JSON estático validado. Incorporar somente campos e assets com origem e autorização documentadas. Até essa aprovação, desenvolver com a fixture demonstrativa.
+
+## Auditoria do candidato de produção
+
+Em 6 de dezembro de 2026, o importador foi executado com os três JSON públicos do [Open GTA 6 Map na revisão fefde14](https://github.com/fbritoferreira/gta6/tree/fefde14c996b9592da3d68903b14982ef083363b/public/data). Foram lidos 8.161 locais de origem. O recorte de teste contém seis registros de mensagens em garrafas e 320 de meteoritos, sem IDs repetidos. Esses números medem a cobertura da revisão examinada. Como comparação editorial, o GTABase lista [seis garrafas](https://www.gtabase.com/gta-6/map/?feature=message-bottle) e [321 meteoritos](https://www.gtabase.com/gta-6/map/?feature=meteorite). A diferença indica cobertura divergente e não identifica, por si só, qual registro está faltando ou sobrando.
+
+Cada ID interno usa `open-gta6-map:<id-da-origem>`, sem incorporar o nome, as coordenadas, a categoria ou a revisão. O campo `sourceId` guarda o ID original. A metadata registra revisão, licença, atribuição e alterações. O adaptador retém nomes, áreas e coordenadas, seleciona as categorias solicitadas e omite descrições, screenshots, ícones de terceiros e tiles. IDs repetidos e reaparições de IDs removidos invalidam a importação. Para itens da mesma categoria, pontos coincidentes ou nomes iguais em um raio de uma unidade geram alertas para revisão. Na auditoria, `meteorite-022` e `meteorite-023` ficaram a cerca de 0,74 unidade (24 m pela escala da fonte). Ambos permanecem no arquivo candidato até conferência.
+
+### Camada de referência
+
+O **YANIS V18** é um candidato para a próxima verificação visual. O [repositório do GTADB](https://github.com/rolux/gtadb.org) autoriza uso dos tiles e orienta trabalhar com uma cópia do repositório. O [LICENSE-DATA da revisão consultada](https://github.com/rolux/gtadb.org/blob/2e9e194b497d7a1a7da4f2288c1065dc0b913e80/LICENSE-DATA) declara CC BY 4.0 para dados e imagens, salvo indicação em contrário. A atribuição inclui Yanis, GTADB e seus colaboradores. É preciso conferir o conteúdo das peças escolhidas e excluir fotografias ou miniaturas de terceiros que porventura façam parte do painel de referência. [Créditos do mosaico YANIS V18](https://gtasauce.com/map/credits)
+
+A [configuração da camada na revisão 2e9e194](https://github.com/rolux/gtadb.org/blob/2e9e194b497d7a1a7da4f2288c1065dc0b913e80/maps/maps.js) descreve uma grade de 32.768 metros com origem no centro e tiles de 256 px. No zoom 2, um tile abrange 64 unidades do Open GTA 6 Map. Todos os 326 pontos do recorte caem no intervalo declarado dos tiles YANIS V18 nesse zoom, em 38 células distintas. Esse teste verifica cobertura e orientação da grade. A validação do ponto sobre a arte e a conferência de uma amostra em jogo, inclusive do par de meteoritos, seguem pendentes.
+
+### Reprodução local
+
+Reúna `categories.json`, `locations.json` e `removed.json` da mesma revisão em um diretório local. O importador lê esses arquivos e envia o JSON candidato para a saída padrão e os alertas para a saída de erro. Mantenha a saída fora dos assets da aplicação enquanto a revisão estiver pendente.
+
+```sh
+npm run --silent import:data -- fefde14c996b9592da3d68903b14982ef083363b /caminho/da/fonte bottle meteorite > /tmp/leonida-candidate.json
+npm run validate:data -- /tmp/leonida-candidate.json
+```

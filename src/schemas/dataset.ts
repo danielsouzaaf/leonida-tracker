@@ -44,11 +44,28 @@ export const mapConfigSchema = z
 
 export const datasetSchema = z
   .object({
-    metadata: z.object({
-      datasetVersion: z.string().min(1),
-      isDemo: z.boolean(),
-      label: z.string().min(1),
-    }),
+    metadata: z.discriminatedUnion('isDemo', [
+      z.object({
+        datasetVersion: z.string().min(1),
+        isDemo: z.literal(true),
+        label: z.string().min(1),
+      }),
+      z.object({
+        datasetVersion: z.string().min(1),
+        isDemo: z.literal(false),
+        label: z.string().min(1),
+        reviewStatus: z.literal('candidate'),
+        source: z.object({
+          name: z.string().min(1),
+          url: z.httpUrl(),
+          revision: z.string().min(1),
+          license: z.string().min(1),
+          licenseUrl: z.httpUrl(),
+          attribution: z.string().min(1),
+          changes: z.string().min(1),
+        }),
+      }),
+    ]),
     map: mapConfigSchema,
     categories: z.array(categorySchema),
     collectibles: z.array(collectibleSchema),
