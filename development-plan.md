@@ -530,13 +530,13 @@ Implementação e verificações locais concluídas no Chromium. Em uma execuç�
 
 ### Phase 7 — Deployment
 
-- [ ] Configurar GitHub Pages.
-- [ ] Configurar base path do Vite.
-- [ ] Configurar workflow de deploy.
-- [ ] Configurar cache de assets.
-- [ ] Documentar execução local.
-- [ ] Documentar atualização do dataset.
-- [ ] Executar testes de regressão.
+- [ ] Configurar e ativar GitHub Pages no repositório remoto após autorização.
+- [x] Configurar base path do Vite.
+- [x] Configurar workflow de deploy.
+- [x] Configurar cache de assets.
+- [x] Documentar execução local.
+- [x] Documentar atualização do dataset.
+- [x] Executar testes de regressão.
 
 Acceptance criteria:
 
@@ -544,6 +544,8 @@ Acceptance criteria:
 - Assets carregados corretamente no subdiretório.
 - Aplicação funcional sem servidor dedicado.
 - Nenhuma dependência de serviço pago.
+
+A preparação local está concluída. Os testes passaram na raiz e em `/leonida-tracker/`, incluindo catálogo, mapa e service worker offline. O workflow está desabilitado até a variável `LEONIDA_PAGES_ENABLED` ser configurada. O repositório local ainda não tem remoto GitHub configurado. A primeira publicação e a confirmação do deploy automático exigem o destino e a autorização de publicação pública.
 
 ## 12. Testing strategy
 

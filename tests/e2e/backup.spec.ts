@@ -26,7 +26,7 @@ test('downloads and restores a backup in a fresh browser context', async ({
   page,
   browser,
 }) => {
-  await page.goto('/')
+  await page.goto('./')
   await page.getByRole('button', { name: 'Checklist', exact: true }).click()
   await page
     .getByRole('checkbox', { name: 'Message in a Bottle 1', exact: true })
@@ -66,7 +66,7 @@ test('downloads and restores a backup in a fresh browser context', async ({
 test('previews unknown items, rejects invalid files and confirms destructive actions', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('./')
   await page.getByRole('button', { name: 'Checklist', exact: true }).click()
   const first = page.getByRole('checkbox', {
     name: 'Message in a Bottle 1',

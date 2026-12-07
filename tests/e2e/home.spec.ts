@@ -4,7 +4,7 @@ test('shows the community map without horizontal overflow on mobile', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 800 })
-  await page.goto('/')
+  await page.goto('./')
   await expect(
     page.getByRole('heading', { name: 'Leonida Tracker' }),
   ).toBeVisible()
@@ -30,7 +30,7 @@ test('shows the community map without horizontal overflow on mobile', async ({
 test('marks, restores, filters, unmarks and undoes a checklist item', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('./')
   await page.getByRole('button', { name: 'Checklist', exact: true }).click()
   const item = page.getByRole('checkbox', {
     name: 'Message in a Bottle 1',
@@ -72,7 +72,7 @@ test('uses mobile sheets and restores filters and the viewport', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 800 })
-  await page.goto('/')
+  await page.goto('./')
   const navigation = page.getByRole('navigation', { name: 'Visualização' })
   const filters = page.getByRole('button', { name: 'Filtros', exact: true })
   const search = page.getByRole('searchbox', { name: 'Buscar no catálogo' })
@@ -161,7 +161,7 @@ test('opens marker details with the keyboard and changes zoom on desktop', async
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto('/')
+  await page.goto('./')
   await page
     .getByRole('searchbox', { name: 'Buscar no catálogo' })
     .fill('message-bottle-003')
@@ -202,7 +202,7 @@ test('keeps demonstration progress when a real collectible is marked', async ({
       }),
     )
   })
-  await page.goto('/')
+  await page.goto('./')
   const progress = page.getByRole('progressbar', { name: 'Progresso geral' })
   await expect(progress).toHaveAttribute('value', '0')
   await page.getByRole('button', { name: 'Checklist', exact: true }).click()
@@ -222,7 +222,7 @@ test('keeps demonstration progress when a real collectible is marked', async ({
 test('finds and locates a card in the expanded community catalog', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('./')
   await page.getByRole('button', { name: 'Checklist', exact: true }).click()
   await page.getByText('Colecionáveis', { exact: true }).click()
   await expect(
@@ -250,7 +250,7 @@ test('finds and locates a card in the expanded community catalog', async ({
 test('finds illegal operations and keeps reference places visible without progress controls', async ({
   page,
 }) => {
-  await page.goto('/')
+  await page.goto('./')
   await page.getByRole('button', { name: 'Checklist', exact: true }).click()
   await page.getByText('Crimes', { exact: true }).click()
   await expect(

@@ -4,7 +4,7 @@ test('loads the installed resources offline and retains new markings', async ({
   page,
   context,
 }) => {
-  await page.goto('/')
+  await page.goto('./')
   await expect(
     page.getByRole('img', { name: 'Mapa comunitário de Leonida' }),
   ).toBeVisible()
@@ -13,6 +13,11 @@ test('loads the installed resources offline and retains new markings', async ({
       page.evaluate(() => Boolean(navigator.serviceWorker.controller)),
     )
     .toBe(true)
+  const scope = await page.evaluate(
+    async () => (await navigator.serviceWorker.ready).scope,
+  )
+  expect(scope).toBe(new URL('./', page.url()).href)
+
   const manifest = await page.evaluate(async () => {
     const path = document.querySelector<HTMLLinkElement>(
       'link[rel="manifest"]',

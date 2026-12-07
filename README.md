@@ -30,6 +30,33 @@ Abra **Backup do progresso** para baixar um JSON ou conferir a prévia de um arq
 
 Os IDs fora do catálogo aparecem na prévia e continuam guardados no progresso após a importação. O formato exportado usa `schemaVersion: 1`. A migração aceita arquivos `schemaVersion: 0` que contenham os mesmos campos de progresso, mantendo IDs e datas. Outras versões são rejeitadas.
 
+## Atualizar o catálogo
+
+1. Guarde os arquivos `categories.json`, `locations.json`, `places.json` e `removed.json` da mesma revisão do Open GTA 6 Map. Fixe o SHA completo e preserve a atribuição e a licença.
+2. Gere e valide um candidato fora dos assets publicados.
+
+   ```sh
+   npm run --silent import:data -- <SHA> <diretório-da-fonte> --catalog > /tmp/leonida-candidate.json
+   npm run validate:data -- /tmp/leonida-candidate.json
+   ```
+
+3. Compare o candidato com `src/data/collectibles.json`. Revise os avisos de duplicidade, as mudanças de coordenadas e os IDs que desapareceram. Reaplique correções locais documentadas e preserve os IDs de registros existentes. O progresso associado a IDs ausentes fica guardado no navegador e nos backups.
+4. Após revisar, mantenha a configuração da imagem e seus limites em `map.imageBounds`, use `metadata.reviewStatus: "community"` e grave a versão aprovada em `src/data/collectibles.json`. Rode a validação e os testes. A revisão da fonte e a transformação das coordenadas estão documentadas na [auditoria](docs/DATA_SOURCES.md).
+
+## GitHub Pages
+
+O [workflow de publicação](.github/workflows/pages.yml) só executa na `main` quando a variável do repositório `LEONIDA_PAGES_ENABLED` for `true`. Com a publicação autorizada, configure **Settings → Pages → Source → GitHub Actions** no repositório de destino e habilite a variável. O workflow pode ser iniciado manualmente na `main` e passa a rodar automaticamente a cada atualização dessa branch. O endereço retornado pelo GitHub aparece no ambiente `github-pages`. [Configuração oficial do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+
+O caminho base vem do GitHub Pages. Para reproduzir localmente um site de projeto em um subdiretório:
+
+```sh
+LEONIDA_BASE_PATH=/leonida-tracker/ npm run test:e2e
+```
+
+O workflow publica apenas `dist/`. Vite gera nomes de assets com hash, e o build gera um service worker com cache versionado pelo conteúdo. O cache fica restrito ao caminho do aplicativo. A nova versão é ativada quando as abas da versão anterior são fechadas.
+
+O progresso local pertence ao endereço do site. Para levá-lo do localhost para a versão publicada, exporte o JSON no localhost e importe-o no novo endereço.
+
 ## Validação
 
 ```sh

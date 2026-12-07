@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const baseURL = 'http://127.0.0.1:4173'
+import { basePath } from './scripts/base-path.ts'
+
+const baseURL = `http://127.0.0.1:4173${basePath}`
 
 export default defineConfig({
   testDir: './tests/e2e',

@@ -23,3 +23,7 @@ jobs:
       - run: npm run validate:data
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Test GitHub Pages base path
+        env:
+          LEONIDA_BASE_PATH: /leonida-tracker/
+        run: npm run test:e2e
