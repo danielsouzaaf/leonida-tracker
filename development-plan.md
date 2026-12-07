@@ -409,15 +409,15 @@ Concluída em 6 de dezembro de 2026 com a [investigação de fontes](docs/DATA_S
 
 ### Phase 1 — Project foundation
 
-- [ ] Inicializar React, TypeScript e Vite.
-- [ ] Configurar Tailwind CSS.
-- [ ] Configurar ESLint e Prettier.
-- [ ] Configurar Vitest.
-- [ ] Configurar Playwright.
-- [ ] Configurar estrutura de diretórios.
-- [ ] Criar schemas Zod.
-- [ ] Criar fixtures.
-- [ ] Configurar CI.
+- [x] Inicializar React, TypeScript e Vite.
+- [x] Configurar Tailwind CSS.
+- [x] Configurar ESLint e Prettier.
+- [x] Configurar Vitest.
+- [x] Configurar Playwright.
+- [x] Configurar estrutura de diretórios.
+- [x] Criar schemas Zod.
+- [x] Criar fixtures.
+- [x] Configurar CI.
 
 Acceptance criteria:
 
@@ -426,6 +426,8 @@ Acceptance criteria:
 - Lint sem erros.
 - Testes iniciais passando.
 - CI executada em pull requests.
+
+Implementação e verificações locais concluídas. O workflow está configurado para pull requests. A primeira execução no GitHub Actions segue pendente de um PR em um repositório remoto.
 
 ### Phase 2 — Progress and checklist
 
