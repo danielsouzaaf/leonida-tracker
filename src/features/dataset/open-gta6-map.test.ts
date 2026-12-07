@@ -107,3 +107,28 @@ it('rejects duplicate IDs and reports potential duplicate locations without drop
   ])
   expect(dataset.collectibles).toHaveLength(3)
 })
+
+it('keeps nearby and coincident meteorites with distinct IDs without a proximity alert', () => {
+  const meteorite = { ...point, kind: 'meteorite' }
+  const importInput = {
+    ...input,
+    categories: { kinds: [{ ...categories.kinds[0], key: 'meteorite' }] },
+    categoryKeys: ['meteorite'],
+    locations: [
+      meteorite,
+      { ...meteorite, id: 'synthetic-02', x: meteorite.x + 1 / 32 },
+      { ...meteorite, id: 'synthetic-03' },
+    ],
+  }
+
+  const { dataset, duplicates } = importOpenGta6Map(importInput)
+  expect(duplicates).toEqual([])
+  expect(dataset.collectibles.map(({ sourceId }) => sourceId)).toEqual([
+    'synthetic-01',
+    'synthetic-02',
+    'synthetic-03',
+  ])
+  expect(() =>
+    importOpenGta6Map({ ...importInput, locations: [meteorite, meteorite] }),
+  ).toThrow('ID de local duplicado')
+})

@@ -60,6 +60,8 @@ function findPossibleDuplicates(items: Dataset['collectibles']) {
   }
 
   for (const item of items) {
+    if (item.categoryId === `${namespace}:meteorite`) continue
+
     const { x, y } = item.coordinates
     const pointKey = JSON.stringify([item.categoryId, x, y])
     const nameKey = JSON.stringify([
