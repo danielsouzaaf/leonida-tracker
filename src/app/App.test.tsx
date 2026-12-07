@@ -1,7 +1,11 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, expect, it } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 import { App } from './App'
+
+vi.mock('../features/map/CollectibleMap', () => ({
+  CollectibleMap: () => null,
+}))
 
 afterEach(cleanup)
 

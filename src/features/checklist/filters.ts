@@ -1,4 +1,6 @@
 import { create } from 'zustand'
+import { z } from 'zod'
+import { readPreference, writePreference } from '../../services/preferences'
 import type { Filters, SortOrder } from './model'
 
 type FilterStore = Filters & {
@@ -8,13 +10,26 @@ type FilterStore = Filters & {
   setSort: (sortBy: SortOrder) => void
 }
 
+const key = 'leonida-tracker:filters:v1'
+const schema = z.object({
+  query: z.string(),
+  categoryIds: z.array(z.string()).nullable(),
+  hideCollected: z.boolean(),
+  sortBy: z.enum(['name', 'region', 'status']),
+})
+
 export const useFilters = create<FilterStore>()((set) => ({
   query: '',
   categoryIds: null,
   hideCollected: false,
   sortBy: 'name',
+  ...readPreference(key, schema),
   setQuery: (query) => set({ query }),
   setCategories: (categoryIds) => set({ categoryIds }),
   setHideCollected: (hideCollected) => set({ hideCollected }),
   setSort: (sortBy) => set({ sortBy }),
 }))
+
+useFilters.subscribe(({ query, categoryIds, hideCollected, sortBy }) => {
+  writePreference(key, { query, categoryIds, hideCollected, sortBy })
+})

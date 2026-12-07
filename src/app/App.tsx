@@ -1,5 +1,10 @@
+import { useRef, useState } from 'react'
 import { useStore } from 'zustand'
 import { Checklist } from '../features/checklist/Checklist'
+import { FilterPanel } from '../features/checklist/FilterPanel'
+import { useFilters } from '../features/checklist/filters'
+import { getChecklist } from '../features/checklist/model'
+import { CollectibleMap } from '../features/map/CollectibleMap'
 import { getProgress } from '../features/progress/model'
 import { ProgressSummary } from '../features/progress/ProgressSummary'
 import { dataset, progressStore } from './data'
@@ -11,6 +16,22 @@ export function App() {
     (state) => state.storageProblem,
   )
 
+  const canUndo = useStore(progressStore, (state) => state.lastChange !== null)
+  const [view, setView] = useState<'map' | 'checklist'>('map')
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  const [focusId, setFocusId] = useState<string | null>(null)
+  const viewNav = useRef<HTMLElement>(null)
+  const filters = useFilters()
+  const groups = getChecklist(dataset, filters, collected)
+
+  function locate(id: string) {
+    setSelectedId(id)
+    setFocusId(id)
+    setView('map')
+    viewNav.current?.scrollIntoView?.({ block: 'nearest' })
+    viewNav.current?.querySelector('button')?.focus({ preventScroll: true })
+  }
+
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-8 sm:py-10">
       <header className="mb-6 border-b border-zinc-800 pb-5">
@@ -20,6 +41,34 @@ export function App() {
         {dataset.metadata.isDemo && (
           <p className="mt-2 text-sm text-pink-300">{dataset.metadata.label}</p>
         )}
+        <nav
+          ref={viewNav}
+          aria-label="Visualização"
+          className="mt-4 flex gap-2"
+        >
+          {(['map', 'checklist'] as const).map((option) => (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={view === option}
+              onClick={() => {
+                setView(option)
+                setFocusId(null)
+              }}
+              className="min-h-11 rounded-lg border border-zinc-700 px-4 text-sm font-medium aria-pressed:border-pink-300 aria-pressed:bg-pink-300 aria-pressed:text-zinc-950"
+            >
+              {option === 'map' ? 'Mapa' : 'Checklist'}
+            </button>
+          ))}
+          <button
+            type="button"
+            disabled={!canUndo}
+            onClick={() => progressStore.getState().undoLastAction()}
+            className="min-h-11 rounded-lg px-2 text-sm font-medium text-pink-300 disabled:text-zinc-500"
+          >
+            Desfazer última marcação
+          </button>
+        </nav>
       </header>
       {storageProblem && (
         <p
@@ -34,14 +83,31 @@ export function App() {
         </p>
       )}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-        <div>
-          <ProgressSummary progress={getProgress(dataset, collected)} />
-          <p className="mt-3 text-xs leading-relaxed text-zinc-400">
-            O progresso fica neste navegador, sem sincronização entre
-            dispositivos.
-          </p>
-        </div>
-        <Checklist collected={collected} />
+        <aside
+          className={
+            view === 'map' ? 'order-2 grid gap-4 lg:order-none' : 'grid gap-4'
+          }
+        >
+          <FilterPanel showSort={view === 'checklist'} />
+          <div>
+            <ProgressSummary progress={getProgress(dataset, collected)} />
+            <p className="mt-3 text-xs leading-relaxed text-zinc-400">
+              O progresso fica neste navegador, sem sincronização entre
+              dispositivos.
+            </p>
+          </div>
+        </aside>
+        {view === 'map' ? (
+          <CollectibleMap
+            groups={groups}
+            collected={collected}
+            selectedId={selectedId}
+            focusId={focusId}
+            onSelect={setSelectedId}
+          />
+        ) : (
+          <Checklist groups={groups} collected={collected} onLocate={locate} />
+        )}
       </div>
     </main>
   )

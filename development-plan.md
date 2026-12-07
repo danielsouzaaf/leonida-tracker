@@ -450,14 +450,14 @@ Implementação e verificações locais concluídas com a fixture demonstrativa.
 
 ### Phase 3 — Interactive map
 
-- [ ] Configurar Leaflet.
-- [ ] Implementar camada de mapa.
-- [ ] Implementar transformação de coordenadas.
-- [ ] Implementar marcadores.
-- [ ] Integrar filtros.
-- [ ] Integrar estado de progresso.
-- [ ] Implementar painel de detalhes.
-- [ ] Implementar navegação checklist → mapa.
+- [x] Configurar Leaflet.
+- [x] Implementar camada de mapa.
+- [x] Implementar transformação de coordenadas.
+- [x] Implementar marcadores.
+- [x] Integrar filtros.
+- [x] Integrar estado de progresso.
+- [x] Implementar painel de detalhes.
+- [x] Implementar navegação checklist → mapa.
 
 Acceptance criteria:
 
@@ -466,6 +466,8 @@ Acceptance criteria:
 - Marcar um item não altera zoom ou posição.
 - Itens coletados podem ser ocultados.
 - Navegação funciona em desktop e mobile.
+
+Implementação e verificações locais concluídas com a fixture e uma camada original em Leaflet CRS.Simple. Mapa e checklist compartilham filtros e progresso. O navegador restaura filtros, centro e zoom ao recarregar. A validação de localizações reais e a calibração da camada de produção seguem na Fase 5.
 
 ### Phase 4 — Backup and recovery
 

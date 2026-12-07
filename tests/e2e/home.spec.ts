@@ -19,6 +19,7 @@ test('marks, restores, filters, unmarks and undoes a checklist item', async ({
   page,
 }) => {
   await page.goto('/')
+  await page.getByRole('button', { name: 'Checklist', exact: true }).click()
   const item = page.getByRole('checkbox', {
     name: 'Item de demonstração 1',
     exact: true,
@@ -27,6 +28,7 @@ test('marks, restores, filters, unmarks and undoes a checklist item', async ({
   await item.check()
   await expect(progress).toHaveAttribute('value', '1')
   await page.reload()
+  await page.getByRole('button', { name: 'Checklist', exact: true }).click()
   await expect(item).toBeChecked()
   await expect(progress).toHaveAttribute('value', '1')
 
@@ -52,4 +54,97 @@ test('marks, restores, filters, unmarks and undoes a checklist item', async ({
     page.getByText('Nenhum item corresponde aos filtros.'),
   ).toBeVisible()
   await expect(progress).toHaveAttribute('max', '2')
+})
+
+test('shares progress and filters with the map and restores the viewport', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/')
+  const first = page.getByRole('button', {
+    name: 'Item de demonstração 1',
+    exact: true,
+  })
+  const second = page.getByRole('button', {
+    name: 'Item de demonstração 2',
+    exact: true,
+  })
+  await expect(first).toBeVisible()
+  await expect(second).toBeVisible()
+
+  await page.getByRole('button', { name: 'Checklist', exact: true }).click()
+  const checkbox = page.getByRole('checkbox', {
+    name: 'Item de demonstração 1',
+    exact: true,
+  })
+  await checkbox.check()
+  await page
+    .getByRole('button', { name: 'Localizar Item de demonstração 1 no mapa' })
+    .click()
+  await expect(
+    page.getByRole('heading', { name: 'Item de demonstração 1', exact: true }),
+  ).toBeVisible()
+  const unmark = page.getByRole('button', { name: 'Desmarcar como coletado' })
+  const view = () =>
+    page.evaluate(() => localStorage.getItem('leonida-tracker:map:v1'))
+  await expect.poll(view).not.toBeNull()
+  const beforeMark = await view()
+  const markerPosition = () =>
+    first.evaluate((marker) => {
+      const { top, left } = marker.getBoundingClientRect()
+      const map = marker.closest('.leaflet-container')!.getBoundingClientRect()
+      return { x: left - map.left, y: top - map.top }
+    })
+  const beforePosition = await markerPosition()
+
+  await unmark.click()
+  await expect(
+    page.getByRole('progressbar', { name: 'Progresso geral' }),
+  ).toHaveAttribute('value', '0')
+  expect(await view()).toBe(beforeMark)
+  expect(await markerPosition()).toEqual(beforePosition)
+
+  await page.getByRole('button', { name: 'Marcar como coletado' }).click()
+  await page.getByRole('checkbox', { name: 'Ocultar coletados' }).check()
+  await expect(first).toHaveCount(0)
+  await page
+    .getByRole('searchbox', { name: 'Buscar colecionáveis' })
+    .fill('area de teste b')
+  await page.reload()
+  await expect(
+    page.getByRole('checkbox', { name: 'Ocultar coletados' }),
+  ).toBeChecked()
+  await expect(
+    page.getByRole('searchbox', { name: 'Buscar colecionáveis' }),
+  ).toHaveValue('area de teste b')
+  await expect(first).toHaveCount(0)
+  await expect(second).toBeAttached()
+  await page.getByRole('searchbox', { name: 'Buscar colecionáveis' }).clear()
+  await page.getByRole('checkbox', { name: 'Ocultar coletados' }).uncheck()
+  await expect.poll(markerPosition).toEqual(beforePosition)
+
+  await page.getByRole('button', { name: 'Checklist', exact: true }).click()
+  await expect(checkbox).toBeChecked()
+})
+
+test('opens marker details with the keyboard and changes zoom on desktop', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/')
+  const marker = page.getByRole('button', {
+    name: 'Item de demonstração 2',
+    exact: true,
+  })
+  await marker.focus()
+  await page.keyboard.press('Enter')
+  await expect(
+    page.getByRole('heading', { name: 'Item de demonstração 2' }),
+  ).toBeVisible()
+  const firstPosition = await marker.boundingBox()
+  await page.getByRole('button', { name: 'Aproximar' }).click()
+  await expect.poll(() => marker.boundingBox()).not.toEqual(firstPosition)
+  await expect(
+    page.getByRole('heading', { name: 'Item de demonstração 2' }),
+  ).toBeVisible()
 })

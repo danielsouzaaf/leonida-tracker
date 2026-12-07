@@ -1,0 +1,200 @@
+import { useEffect, useMemo } from 'react'
+import { CRS, divIcon, latLngBounds } from 'leaflet'
+import { MapContainer, Marker, useMapEvents, ZoomControl } from 'react-leaflet'
+import 'leaflet/dist/leaflet.css'
+import { dataset, mapViewStore, progressStore } from '../../app/data'
+import type { getChecklist } from '../checklist/model'
+import type { Collected } from '../progress/store'
+import type { Dataset } from '../../schemas/dataset'
+import { fromLeaflet, getMapBounds, toLeaflet } from './coordinates'
+import { DemoTerrain } from './DemoTerrain'
+import { boundsPadding } from './view'
+
+const bounds = getMapBounds(dataset.map)
+const panBounds = latLngBounds(bounds).pad(boundsPadding)
+const { minZoom, maxZoom } = dataset.map
+
+function MapEvents({
+  focus,
+}: {
+  focus: Dataset['collectibles'][number] | undefined
+}) {
+  const map = useMapEvents({
+    moveend() {
+      mapViewStore
+        .getState()
+        .save({ ...fromLeaflet(map.getCenter()), zoom: map.getZoom() })
+    },
+  })
+
+  useEffect(() => {
+    if (focus) {
+      const zoom = Math.min(maxZoom, Math.max(map.getZoom(), 2))
+      map.setView(toLeaflet(focus.coordinates), zoom, { animate: false })
+    }
+  }, [focus, map])
+
+  return null
+}
+
+function ItemMarker({
+  item,
+  category,
+  collected,
+  selected,
+  select,
+}: {
+  item: Dataset['collectibles'][number]
+  category: Dataset['categories'][number]
+  collected: boolean
+  selected: boolean
+  select: (id: string) => void
+}) {
+  const icon = useMemo(() => {
+    const glyph = document.createElement('span')
+    glyph.className = collected ? 'map-glyph map-glyph-done' : 'map-glyph'
+    glyph.style.setProperty('--marker-color', category.color)
+    if (category.icon === 'square' && !collected)
+      glyph.classList.add('map-glyph-square')
+    glyph.setAttribute('aria-hidden', 'true')
+    if (collected) glyph.textContent = '✓'
+    return divIcon({
+      html: glyph,
+      className: selected ? 'map-marker map-marker-selected' : 'map-marker',
+      iconSize: [44, 44],
+      iconAnchor: [22, 22],
+    })
+  }, [category.color, category.icon, collected, selected])
+  const position = useMemo(
+    () => toLeaflet(item.coordinates),
+    [item.coordinates],
+  )
+
+  return (
+    <Marker
+      position={position}
+      icon={icon}
+      title={item.name}
+      autoPanOnFocus={false}
+      zIndexOffset={selected ? 1000 : 0}
+      eventHandlers={{
+        click: () => select(item.id),
+        keydown: ({ originalEvent }) => {
+          if (originalEvent.key === 'Enter' || originalEvent.key === ' ') {
+            originalEvent.preventDefault()
+            select(item.id)
+          }
+        },
+      }}
+    />
+  )
+}
+
+type Props = {
+  groups: ReturnType<typeof getChecklist>
+  collected: Collected
+  selectedId: string | null
+  focusId: string | null
+  onSelect: (id: string | null) => void
+}
+
+export function CollectibleMap({
+  groups,
+  collected,
+  selectedId,
+  focusId,
+  onSelect,
+}: Props) {
+  const focus = dataset.collectibles.find(({ id }) => id === focusId)
+  const selectedGroup = groups.find(({ items }) =>
+    items.some(({ id }) => id === selectedId),
+  )
+  const selected = selectedGroup?.items.find(({ id }) => id === selectedId)
+  const view = mapViewStore.getState().view
+  const initialView = view
+    ? { center: toLeaflet(view), zoom: view.zoom }
+    : { bounds, boundsOptions: { padding: [12, 12] as [number, number] } }
+  const isCollected = selected ? Object.hasOwn(collected, selected.id) : false
+
+  return (
+    <section aria-label="Mapa de colecionáveis" className="min-w-0">
+      <div className="overflow-hidden rounded-2xl border border-zinc-800">
+        <MapContainer
+          {...initialView}
+          crs={CRS.Simple}
+          minZoom={minZoom}
+          maxZoom={maxZoom}
+          maxBounds={panBounds}
+          maxBoundsViscosity={1}
+          scrollWheelZoom={false}
+          zoomAnimation={false}
+          zoomControl={false}
+          className="tracker-map z-0 h-[clamp(19rem,48svh,34rem)]"
+        >
+          <ZoomControl zoomInTitle="Aproximar" zoomOutTitle="Afastar" />
+          <DemoTerrain bounds={bounds} />
+          <MapEvents focus={focus} />
+          {groups.flatMap(({ category, items }) =>
+            items.map((item) => (
+              <ItemMarker
+                key={item.id}
+                item={item}
+                category={category}
+                collected={Object.hasOwn(collected, item.id)}
+                selected={selectedId === item.id}
+                select={onSelect}
+              />
+            )),
+          )}
+        </MapContainer>
+      </div>
+      {groups.length === 0 && (
+        <p role="status" className="mt-3 text-zinc-300">
+          Nenhum item corresponde aos filtros.
+        </p>
+      )}
+
+      {selected && selectedGroup && (
+        <section
+          aria-labelledby="map-item-name"
+          className="mt-3 rounded-xl border border-zinc-800 bg-zinc-900 p-4"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h2 id="map-item-name" className="text-lg font-semibold">
+                {selected.name}
+              </h2>
+              <p className="text-sm text-zinc-300">
+                {selected.region
+                  ? `${selectedGroup.category.name} · ${selected.region}`
+                  : selectedGroup.category.name}
+              </p>
+              <p className="mt-1 text-xs text-zinc-400">
+                {selected.id} · {isCollected ? 'Coletado' : 'Pendente'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onSelect(null)}
+              className="min-h-11 shrink-0 rounded-lg px-2 text-sm text-zinc-300 hover:bg-zinc-800"
+            >
+              Fechar detalhes
+            </button>
+          </div>
+          {selected.description && (
+            <p className="mt-3 text-sm">{selected.description}</p>
+          )}
+          <button
+            type="button"
+            onClick={() =>
+              progressStore.getState().toggleCollected(selected.id)
+            }
+            className="mt-3 min-h-11 rounded-lg bg-pink-300 px-4 text-sm font-semibold text-zinc-950 hover:bg-pink-200"
+          >
+            {isCollected ? 'Desmarcar como coletado' : 'Marcar como coletado'}
+          </button>
+        </section>
+      )}
+    </section>
+  )
+}

@@ -19,8 +19,10 @@
     "validate:data": "node scripts/validate-data.ts"
   },
   "dependencies": {
+    "leaflet": "1.9",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-leaflet": "^5.0.0",
     "zod": "^4.6.7",
     "zustand": "^5.1.0"
   },
@@ -30,6 +32,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
+    "@types/leaflet": "1.9",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

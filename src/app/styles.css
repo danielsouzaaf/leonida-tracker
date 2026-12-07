@@ -27,3 +27,54 @@
     @apply bg-pink-400;
   }
 }
+
+.tracker-map.leaflet-container {
+  background: #0e1c25;
+}
+
+.tracker-map .leaflet-control-zoom a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  color: #f4f4f5;
+  background: #18181b;
+  border-color: #3f3f46;
+}
+
+.tracker-map .leaflet-control-zoom a.leaflet-disabled {
+  color: #71717a;
+}
+
+.tracker-map .map-marker {
+  display: grid;
+  place-items: center;
+}
+
+.tracker-map .map-glyph {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border: 3px solid #18181b;
+  border-radius: 50%;
+  background: var(--marker-color);
+  color: #18181b;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 1px 4px #09090b;
+}
+
+.tracker-map .map-glyph-square {
+  border-radius: 6px;
+}
+
+.tracker-map .map-glyph-done {
+  background: #a7f3d0;
+  opacity: 0.75;
+}
+
+.tracker-map .map-marker-selected .map-glyph {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  opacity: 1;
+}
