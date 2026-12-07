@@ -30,6 +30,9 @@ const sourceLocations = z.array(
     area: z.string().trim().nullish(),
   }),
 )
+const sourcePlaces = sourceLocations.element
+  .extend({ same_as: sourceId.optional() })
+  .array()
 const removedLocations = z.array(z.object({ id: sourceId }))
 
 type Input = {
@@ -37,7 +40,8 @@ type Input = {
   categories: unknown
   locations: unknown
   removed: unknown
-  categoryKeys: string[] | 'all'
+  categoryKeys: string[] | 'all' | 'catalog'
+  places?: unknown
 }
 
 function requireUnique(values: string[], label: string) {
@@ -92,6 +96,9 @@ export function importOpenGta6Map(input: Input) {
   const revision = revisionSchema.parse(input.revision)
   const { kinds } = sourceCategories.parse(input.categories)
   const locations = sourceLocations.parse(input.locations)
+  const allGroups = input.categoryKeys === 'catalog'
+  const places = allGroups ? sourcePlaces.parse(input.places) : []
+  const rows = [...locations, ...places]
   const removed = new Set(
     removedLocations.parse(input.removed).map(({ id }) => id),
   )
@@ -100,17 +107,23 @@ export function importOpenGta6Map(input: Input) {
     'ID de categoria',
   )
   requireUnique(
-    locations.map(({ id }) => id),
+    rows.map(({ id }) => id),
     'ID de local',
   )
-  const eligible = kinds.filter(
-    ({ group, pinnable }) => group === 'Collectibles' && pinnable,
-  )
+  const eligible = allGroups
+    ? kinds
+    : kinds.filter(
+        ({ group, pinnable }) => group === 'Collectibles' && pinnable,
+      )
   const sourceKinds = new Set(locations.map(({ kind }) => kind))
   const categoryKeys =
-    input.categoryKeys === 'all'
-      ? eligible.filter(({ key }) => sourceKinds.has(key)).map(({ key }) => key)
-      : input.categoryKeys
+    input.categoryKeys === 'catalog'
+      ? kinds.map(({ key }) => key)
+      : input.categoryKeys === 'all'
+        ? eligible
+            .filter(({ key }) => sourceKinds.has(key))
+            .map(({ key }) => key)
+        : input.categoryKeys
   const keys = z.array(sourceId).min(1).parse(categoryKeys).sort()
   const selected = requireUnique(keys, 'Categoria selecionada')
   const categories = eligible.filter(({ key }) => selected.has(key))
@@ -120,13 +133,26 @@ export function importOpenGta6Map(input: Input) {
     )
   }
 
+  const locationIds = new Set(locations.map(({ id }) => id))
+  const aliases = new Map<string, { id: string; name: string }[]>()
+  const aliasIds = new Set<string>()
+  for (const { id, name, same_as } of places) {
+    if (!same_as) continue
+    if (!locationIds.has(same_as))
+      throw new Error(`Destino do alias desconhecido: ${id} → ${same_as}`)
+    const entries = aliases.get(same_as) ?? []
+    entries.push({ id, name })
+    aliases.set(same_as, entries)
+    aliasIds.add(id)
+  }
+
   const populated = new Set<string>()
-  const collectibles = locations.flatMap(({ id, kind, name, x, y, area }) => {
+  const collectibles = rows.flatMap(({ id, kind, name, x, y, area }) => {
     if (!declared.has(kind))
       throw new Error(`Categoria de origem desconhecida: ${kind}`)
     if (removed.has(id))
       throw new Error(`ID removido ainda presente na origem: ${id}`)
-    if (!selected.has(kind)) return []
+    if (!selected.has(kind) || aliasIds.has(id)) return []
 
     populated.add(kind)
     return [
@@ -137,11 +163,12 @@ export function importOpenGta6Map(input: Input) {
         ...(area ? { region: area } : {}),
         coordinates: { x, y },
         sourceId: id,
+        ...(aliases.has(id) ? { aliases: aliases.get(id) } : {}),
         sourceUrl: `https://fbritoferreira.github.io/gta6/?id=${encodeURIComponent(id)}`,
       },
     ]
   })
-  if (populated.size !== selected.size) {
+  if (!allGroups && populated.size !== selected.size) {
     throw new Error(
       `Categorias selecionadas sem locais: ${keys.filter((key) => !populated.has(key)).join(', ')}`,
     )
@@ -149,7 +176,7 @@ export function importOpenGta6Map(input: Input) {
 
   const dataset = datasetSchema.parse({
     metadata: {
-      datasetVersion: `${namespace}:${revision}:${keys.join(',')}`,
+      datasetVersion: `${namespace}:${revision}:${allGroups ? 'catalog' : keys.join(',')}`,
       isDemo: false,
       label: 'Dados de origem em revisão',
       reviewStatus: 'candidate',
@@ -160,8 +187,9 @@ export function importOpenGta6Map(input: Input) {
         license: 'CC BY 4.0',
         licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
         attribution: 'Dados do Open GTA 6 Map (fbritoferreira), CC BY 4.0',
-        changes:
-          'Seleção de categorias e normalização dos campos e IDs. Coordenadas preservadas. Mídia omitida.',
+        changes: allGroups
+          ? 'Categorias e campos normalizados. Aliases explícitos vinculados aos IDs de origem. Coordenadas preservadas. Mídia omitida.'
+          : 'Seleção de categorias e normalização dos campos e IDs. Coordenadas preservadas. Mídia omitida.',
       },
     },
     map: {
@@ -171,13 +199,16 @@ export function importOpenGta6Map(input: Input) {
       maxZoom: 5,
       coordinateSystem: 'open-gta6-map-top-left',
     },
-    categories: categories.map(({ key, name, colour: color }, sortOrder) => ({
-      id: `${namespace}:${key}`,
-      name,
-      color,
-      icon: 'circle',
-      sortOrder,
-    })),
+    categories: categories.map(
+      ({ key, name, colour: color, group, pinnable }, sortOrder) => ({
+        id: `${namespace}:${key}`,
+        name: allGroups && key === 'gang' ? 'Operações ilegais' : name,
+        ...(allGroups ? { group, trackable: pinnable } : {}),
+        color,
+        icon: 'circle',
+        sortOrder,
+      }),
+    ),
     collectibles: collectibles.sort((a, b) => a.id.localeCompare(b.id, 'en')),
   })
 

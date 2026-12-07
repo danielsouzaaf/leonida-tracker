@@ -7,7 +7,7 @@ const [, , revision, directory, ...categoryKeys] = process.argv
 try {
   if (!revision || !directory || !categoryKeys.length) {
     throw new Error(
-      'Uso: npm run --silent import:data -- <SHA> <diretório-fonte> [--all | <categoria> [...categorias]]',
+      'Uso: npm run --silent import:data -- <SHA> <diretório-fonte> [--catalog | --all | <categoria> [...categorias]]',
     )
   }
 
@@ -15,13 +15,16 @@ try {
     return JSON.parse(readFileSync(join(directory, `${name}.json`), 'utf8'))
   }
 
+  const catalog = categoryKeys.length === 1 && categoryKeys[0] === '--catalog'
   const { dataset, duplicates } = importOpenGta6Map({
     revision,
     categories: read('categories'),
     locations: read('locations'),
     removed: read('removed'),
-    categoryKeys:
-      categoryKeys.length === 1 && categoryKeys[0] === '--all'
+    ...(catalog ? { places: read('places') } : {}),
+    categoryKeys: catalog
+      ? 'catalog'
+      : categoryKeys.length === 1 && categoryKeys[0] === '--all'
         ? 'all'
         : categoryKeys,
   })

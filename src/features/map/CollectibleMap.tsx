@@ -134,7 +134,10 @@ export function CollectibleMap({
         bounds: artworkBounds,
         boundsOptions: { padding: [12, 12] as [number, number] },
       }
-  const isCollected = selected ? Object.hasOwn(collected, selected.id) : false
+  const isCollected =
+    selected && selectedGroup?.category.trackable !== false
+      ? Object.hasOwn(collected, selected.id)
+      : false
 
   const markers = groups.flatMap(({ category, items }) =>
     items.map((item) => (
@@ -142,7 +145,9 @@ export function CollectibleMap({
         key={item.id}
         item={item}
         category={category}
-        collected={Object.hasOwn(collected, item.id)}
+        collected={
+          category.trackable !== false && Object.hasOwn(collected, item.id)
+        }
         selected={selectedId === item.id}
         select={onSelect}
       />
@@ -150,7 +155,7 @@ export function CollectibleMap({
   )
 
   return (
-    <section aria-label="Mapa de colecionáveis" className="min-w-0">
+    <section aria-label="Mapa de locais" className="min-w-0">
       <div className="overflow-hidden rounded-2xl border border-zinc-800">
         <MapContainer
           {...initialView}
@@ -261,16 +266,23 @@ function ItemDetails({
         {item.region ? ` · ${item.region}` : ''}
       </p>
       <p className="mt-1 text-xs text-zinc-400">
-        {item.sourceId ?? item.id} · {isCollected ? 'Coletado' : 'Pendente'}
+        {item.sourceId ?? item.id} ·{' '}
+        {category.trackable === false
+          ? 'Local de referência'
+          : isCollected
+            ? 'Coletado'
+            : 'Pendente'}
       </p>
       {item.description && <p className="mt-3 text-sm">{item.description}</p>}
-      <button
-        type="button"
-        onClick={() => progressStore.getState().toggleCollected(item.id)}
-        className="mt-3 min-h-11 rounded-lg bg-pink-300 px-4 text-sm font-semibold text-zinc-950 hover:bg-pink-200"
-      >
-        {isCollected ? 'Desmarcar como coletado' : 'Marcar como coletado'}
-      </button>
+      {category.trackable !== false && (
+        <button
+          type="button"
+          onClick={() => progressStore.getState().toggleCollected(item.id)}
+          className="mt-3 min-h-11 rounded-lg bg-pink-300 px-4 text-sm font-semibold text-zinc-950 hover:bg-pink-200"
+        >
+          {isCollected ? 'Desmarcar como coletado' : 'Marcar como coletado'}
+        </button>
+      )}
     </>
   )
 

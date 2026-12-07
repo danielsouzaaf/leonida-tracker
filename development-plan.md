@@ -11,7 +11,7 @@ O projeto deve funcionar sem backend, autenticação, banco de dados ou serviço
 ### Product principles
 
 - Interface intuitiva, com baixa carga cognitiva.
-- Foco em colecionáveis, não em pontos de interesse genéricos.
+- Catálogo com todas as categorias da fonte, incluindo locais de referência. O progresso acompanha apenas as categorias marcáveis.
 - Marcar um colecionável deve exigir o mínimo de interações.
 - O progresso deve ser persistido automaticamente.
 - Nenhuma funcionalidade essencial deve depender de pagamento.
@@ -505,7 +505,7 @@ Acceptance criteria:
 - Origem documentada.
 - Nenhum dado demonstrativo apresentado como real.
 
-Concluída com a camada comunitária YANIS V18. O recorte inicial de 326 registros foi ampliado para todos os 2.463 registros nas 14 categorias marcáveis de colecionáveis com pontos na revisão consultada. Os IDs dos 326 registros iniciais foram preservados. A sobreposição foi inspecionada em seis pontos. Por decisão do projeto, a conferência individual em jogo foi dispensada para a liberação inicial. O mapa informa que as posições comunitárias podem ser corrigidas. Correções de posição preservam o ID de origem e o progresso local. Consulte a [auditoria de fontes](docs/DATA_SOURCES.md#auditoria-do-candidato-de-produção).
+Concluída com a camada comunitária YANIS V18. Após a ampliação dos colecionáveis, o escopo do catálogo foi estendido por solicitação do projeto às 48 categorias da fonte. O catálogo reúne 9.180 pontos; todos os 2.463 IDs da edição anterior foram preservados. Somente os 6.637 registros marcáveis entram no progresso. A sobreposição foi inspecionada em seis pontos. Por decisão do projeto, a conferência individual em jogo foi dispensada para a liberação inicial. O mapa informa que as posições comunitárias podem ser corrigidas. Correções de posição preservam o ID de origem e o progresso local. Consulte a [auditoria de fontes](docs/DATA_SOURCES.md#auditoria-do-candidato-de-produção).
 
 ### Phase 6 — Mobile and performance
 

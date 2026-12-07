@@ -29,16 +29,33 @@ export function getChecklist(
 ) {
   const query = normalize(filters.query.trim())
   const groups = new Map<string, Collectible[]>()
+  const categoryNames = new Map(
+    dataset.categories.map(({ id, name }) => [id, normalize(name)]),
+  )
 
+  const referenceCategories = new Set(
+    dataset.categories
+      .filter(({ trackable }) => trackable === false)
+      .map(({ id }) => id),
+  )
   for (const item of dataset.collectibles) {
     if (filters.categoryIds && !filters.categoryIds.includes(item.categoryId))
       continue
-    if (filters.hideCollected && Object.hasOwn(collected, item.id)) continue
+    if (
+      filters.hideCollected &&
+      !referenceCategories.has(item.categoryId) &&
+      Object.hasOwn(collected, item.id)
+    )
+      continue
     if (
       query &&
-      ![item.name, item.region ?? '', item.id].some((value) =>
-        normalize(value).includes(query),
-      )
+      !categoryNames.get(item.categoryId)?.includes(query) &&
+      ![
+        item.name,
+        item.region ?? '',
+        item.id,
+        ...(item.aliases ?? []).flatMap(({ id, name }) => [id, name]),
+      ].some((value) => normalize(value).includes(query))
     )
       continue
 
@@ -52,7 +69,7 @@ export function getChecklist(
       const byRegion = collator.compare(a.region ?? '', b.region ?? '')
       if (byRegion) return byRegion
     }
-    if (filters.sortBy === 'status') {
+    if (filters.sortBy === 'status' && !referenceCategories.has(a.categoryId)) {
       const byStatus =
         Number(Object.hasOwn(collected, a.id)) -
         Number(Object.hasOwn(collected, b.id))

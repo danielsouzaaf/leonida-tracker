@@ -43,6 +43,7 @@ it('limits initial rows and searches the full synthetic catalog of 5,000 items',
       groups={getChecklist(dataset, filters, {})}
       collected={{}}
       onLocate={onLocate}
+      onToggle={vi.fn()}
     />,
   )
   expect(screen.getAllByRole('checkbox')).toHaveLength(50)
@@ -58,6 +59,7 @@ it('limits initial rows and searches the full synthetic catalog of 5,000 items',
       )}
       collected={{}}
       onLocate={onLocate}
+      onToggle={vi.fn()}
     />,
   )
   expect(screen.getAllByRole('checkbox')).toHaveLength(1)

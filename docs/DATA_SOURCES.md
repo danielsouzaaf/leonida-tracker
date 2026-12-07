@@ -1,6 +1,6 @@
 # Fontes de dados e mapa
 
-A investigação começou em 6 de dezembro de 2026. O aplicativo usa todos os registros nas categorias marcáveis de colecionáveis da revisão documentada do Open GTA 6 Map. A [fixture demonstrativa](../tests/fixtures/demo-dataset.json) serve aos testes. A auditoria abaixo registra as verificações da camada e a decisão de aceitar posições comunitárias sujeitas a correções.
+A investigação começou em 6 de dezembro de 2026. O aplicativo usa todas as categorias da revisão documentada do Open GTA 6 Map, incluindo locais de referência. A [fixture demonstrativa](../tests/fixtures/demo-dataset.json) serve aos testes. A auditoria abaixo registra as verificações da camada e a decisão de aceitar posições comunitárias sujeitas a correções.
 
 | Fonte | Disponibilidade, formato e identificação | Permissão e decisão |
 | --- | --- | --- |
@@ -63,19 +63,19 @@ Para Key Lento há um [vídeo público de Postmode](https://www.youtube.com/watc
 
 ### Catálogo em uso
 
-O catálogo ativo está em [src/data/collectibles.json](../src/data/collectibles.json). Ele contém **2.463 registros em 14 categorias** marcáveis do grupo `Collectibles` na [revisão fefde14](https://github.com/fbritoferreira/gta6/tree/fefde14c996b9592da3d68903b14982ef083363b/public/data). A categoria `kenton` estava declarada sem registros próprios; os pontos de tesouros e descobertas subaquáticas incluídos na fonte aparecem nas respectivas categorias. Serviços, atividades e outros pontos de interesse ficam fora do catálogo de colecionáveis.
+O catálogo ativo está em [src/data/collectibles.json](../src/data/collectibles.json). O modo `--catalog` inclui as **48 categorias** dos grupos Colecionáveis, Atividades, Crimes, Locais e serviços e Outros, na [revisão fefde14](https://github.com/fbritoferreira/gta6/tree/fefde14c996b9592da3d68903b14982ef083363b/public/data). O catálogo integra 8.161 linhas de `locations.json` e 1.021 de `places.json`, totalizando **9.180 pontos** após vincular os dois aliases explícitos `same_as`. Os nomes e IDs dos aliases continuam pesquisáveis. Nenhum par foi consolidado apenas por proximidade. A auditoria sinalizou 115 pares próximos ou coincidentes para referência.
 
-Os 326 registros do recorte inicial mantêm os mesmos IDs e coordenadas. Todos os 2.463 pontos cabem na cobertura da imagem. A auditoria marcou três pares para revisão (cartas, pacotes escondidos e veículos); cada registro foi mantido com seu próprio ID. Os contadores representam registros da fonte e podem incluir locais alternativos de um mesmo item no jogo.
+**Operações ilegais** é o rótulo local de `gang` e aparece em **Filtros → Crimes**. São 44 registros na classificação da fonte, que agrupa operações e bases de gangue. `kenton` e `bret` aparecem nos filtros com zero registros. Dos 9.180 pontos, **6.637** pertencem a categorias marcáveis. Os outros 2.543 aparecem no mapa, no checklist e na busca como locais de referência. O total de progresso representa registros marcáveis da fonte, podendo incluir locais alternativos de um mesmo item.
 
-Por decisão do projeto, a conferência individual em jogo foi dispensada para a liberação inicial. As posições são comunitárias e corrigíveis. Para corrigir uma localização, registrar a evidência e a alteração, atualizar a versão do dataset e preservar o ID do colecionável. O progresso é vinculado ao ID, independente da posição. IDs da demonstração continuam preservados nos backups, fora dos contadores do catálogo.
+Os 2.463 registros da edição anterior mantêm os mesmos IDs e coordenadas. Todos os pontos estão dentro da cobertura da imagem. Por decisão do projeto, a conferência individual em jogo foi dispensada para a liberação inicial. Para corrigir uma localização, registrar a evidência e a alteração, atualizar a versão do dataset e preservar o ID do colecionável. IDs da demonstração continuam preservados nos backups fora dos contadores do catálogo.
 
 A camada local é um mosaico YANIS V18, © 2025–2026 GTADB.ORG e colaboradores, sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) conforme o [LICENSE-DATA da revisão](https://github.com/rolux/gtadb.org/blob/2e9e194b497d7a1a7da4f2288c1065dc0b913e80/LICENSE-DATA). Foram usados os JPEGs do zoom 2, linhas 2 a 12 e colunas 2 a 9, da revisão `2e9e194b497d7a1a7da4f2288c1065dc0b913e80`. O mosaico foi recortado em `[640, 640, 2520, 3200]` pixels para excluir o painel de referência e codificado em WebP (1880 × 2560). Cada unidade interna equivale a quatro pixels do zoom 2. Os limites da imagem são `x = 160…630` e `y = 160…800`. O download da camada e do catálogo ocorre a partir do próprio aplicativo, que exibe os créditos das duas fontes.
 
 ### Reprodução local
 
-Reúna `categories.json`, `locations.json` e `removed.json` da mesma revisão em um diretório local. O importador lê esses arquivos e envia o JSON candidato para a saída padrão e os alertas para a saída de erro. Mantenha a saída fora dos assets da aplicação enquanto a revisão estiver pendente.
+Reúna `categories.json`, `locations.json`, `places.json` e `removed.json` da mesma revisão em um diretório local. O importador lê esses arquivos e envia o JSON candidato para a saída padrão e os alertas para a saída de erro. Mantenha a saída fora dos assets da aplicação enquanto a revisão estiver pendente.
 
 ```sh
-npm run --silent import:data -- fefde14c996b9592da3d68903b14982ef083363b /caminho/da/fonte --all > /tmp/leonida-candidate.json
+npm run --silent import:data -- fefde14c996b9592da3d68903b14982ef083363b /caminho/da/fonte --catalog > /tmp/leonida-candidate.json
 npm run validate:data -- /tmp/leonida-candidate.json
 ```

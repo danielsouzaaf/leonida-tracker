@@ -10,6 +10,8 @@ export const categorySchema = z.object({
   icon: z.string().min(1),
   color: z.string().regex(/^#[\da-f]{6}$/i),
   sortOrder: z.int(),
+  group: z.string().min(1).optional(),
+  trackable: z.boolean().optional(),
 })
 
 export const collectibleSchema = z.object({
@@ -24,6 +26,7 @@ export const collectibleSchema = z.object({
   sourceUrl: z.httpUrl().optional(),
   requirements: z.array(z.string()).optional(),
   spoiler: z.boolean().optional(),
+  aliases: z.array(z.object({ id, name: z.string().min(1) })).optional(),
 })
 
 export const mapConfigSchema = z

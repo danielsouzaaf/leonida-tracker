@@ -1,6 +1,6 @@
 # Leonida Tracker
 
-Aplicação web estática para acompanhar colecionáveis de GTA VI. A versão atual oferece mapa interativo e checklist com um catálogo comunitário com 2.463 registros em 14 categorias, incluindo cartas, meteoritos e mensagens em garrafas. As posições podem ser corrigidas com o uso. As duas visualizações compartilham busca, filtros e progresso. O navegador restaura a posição, o zoom e os filtros ao recarregar.
+Aplicação web estática para acompanhar colecionáveis de GTA VI. A versão atual oferece mapa interativo e checklist com um catálogo comunitário com 9.180 pontos em 48 categorias, incluindo colecionáveis, operações ilegais, atividades, locais e serviços. As posições podem ser corrigidas com o uso. As duas visualizações compartilham busca, filtros e progresso. O navegador restaura a posição, o zoom e os filtros ao recarregar. Em **Filtros → Crimes**, selecione **Operações ilegais**. Os locais de referência aparecem no mapa e na busca, sem entrar no total de progresso.
 
 ## Desenvolvimento local
 

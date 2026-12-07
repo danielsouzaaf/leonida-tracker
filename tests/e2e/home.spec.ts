@@ -47,10 +47,10 @@ test('marks, restores, filters, unmarks and undoes a checklist item', async ({
   const hide = page.getByRole('checkbox', { name: 'Ocultar coletados' })
   await hide.check()
   await expect(item).toHaveCount(0)
-  await expect(progress).toHaveAttribute('max', '2463')
+  await expect(progress).toHaveAttribute('max', '6637')
   await hide.uncheck()
 
-  const search = page.getByRole('searchbox', { name: 'Buscar colecionáveis' })
+  const search = page.getByRole('searchbox', { name: 'Buscar no catálogo' })
   await search.fill('message-bottle-002')
   await expect(
     page.getByRole('checkbox', { name: 'Message in a Bottle 2', exact: true }),
@@ -65,7 +65,7 @@ test('marks, restores, filters, unmarks and undoes a checklist item', async ({
   await expect(
     page.getByText('Nenhum item corresponde aos filtros.'),
   ).toBeVisible()
-  await expect(progress).toHaveAttribute('max', '2463')
+  await expect(progress).toHaveAttribute('max', '6637')
 })
 
 test('uses mobile sheets and restores filters and the viewport', async ({
@@ -75,7 +75,7 @@ test('uses mobile sheets and restores filters and the viewport', async ({
   await page.goto('/')
   const navigation = page.getByRole('navigation', { name: 'Visualização' })
   const filters = page.getByRole('button', { name: 'Filtros', exact: true })
-  const search = page.getByRole('searchbox', { name: 'Buscar colecionáveis' })
+  const search = page.getByRole('searchbox', { name: 'Buscar no catálogo' })
   const hide = page.getByRole('checkbox', { name: 'Ocultar coletados' })
   const first = page.locator(
     '.leaflet-marker-icon[title="Message in a Bottle 1"]',
@@ -163,7 +163,7 @@ test('opens marker details with the keyboard and changes zoom on desktop', async
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/')
   await page
-    .getByRole('searchbox', { name: 'Buscar colecionáveis' })
+    .getByRole('searchbox', { name: 'Buscar no catálogo' })
     .fill('message-bottle-003')
 
   const marker = page.getByRole('button', {
@@ -224,11 +224,12 @@ test('finds and locates a card in the expanded community catalog', async ({
 }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Checklist', exact: true }).click()
+  await page.getByText('Colecionáveis', { exact: true }).click()
   await expect(
     page.getByRole('checkbox', { name: 'Collectible cards', exact: true }),
   ).toBeChecked()
   await page
-    .getByRole('searchbox', { name: 'Buscar colecionáveis' })
+    .getByRole('searchbox', { name: 'Buscar no catálogo' })
     .fill('card-americas-next-top-hooker-001')
   const item = "America's Next Top Hooker card: Bambi"
   await page.getByRole('checkbox', { name: item, exact: true }).check()
@@ -244,4 +245,40 @@ test('finds and locates a card in the expanded community catalog', async ({
   await expect(
     page.getByRole('button', { name: 'Desmarcar como coletado' }),
   ).toBeVisible()
+})
+
+test('finds illegal operations and keeps reference places visible without progress controls', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Checklist', exact: true }).click()
+  await page.getByText('Crimes', { exact: true }).click()
+  await expect(
+    page.getByRole('checkbox', { name: 'Operações ilegais', exact: true }),
+  ).toBeChecked()
+
+  const search = page.getByRole('searchbox', { name: 'Buscar no catálogo' })
+  await search.fill('Operações ilegais')
+  await expect(
+    page.getByRole('checkbox', { name: 'Sunrise RV Park', exact: true }),
+  ).toBeVisible()
+  await search.fill('Watkins Auto Parts')
+  await expect(
+    page.getByRole('button', { name: 'Localizar Moses no mapa', exact: true }),
+  ).toBeVisible()
+
+  await search.fill('Vice Regal')
+  await expect(
+    page.getByRole('checkbox', { name: 'Vice Regal', exact: true }),
+  ).toHaveCount(0)
+  await page
+    .getByRole('button', { name: 'Localizar Vice Regal no mapa', exact: true })
+    .click()
+  await expect(
+    page.getByRole('heading', { name: 'Vice Regal', exact: true }),
+  ).toBeVisible()
+  await expect(page.getByText(/L1 · Local de referência/)).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Marcar como coletado', exact: true }),
+  ).toHaveCount(0)
 })

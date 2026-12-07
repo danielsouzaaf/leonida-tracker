@@ -180,6 +180,8 @@ export function App() {
               groups={groups}
               collected={collected}
               onLocate={locate}
+              onToggle={(id) => progressStore.getState().toggleCollected(id)}
+              searching={Boolean(filters.query.trim())}
             />
           )}
         </div>

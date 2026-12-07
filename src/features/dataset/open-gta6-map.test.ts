@@ -152,3 +152,50 @@ it('imports all populated collectible categories while excluding generic places'
     'synthetic-02',
   ])
 })
+
+it('includes all catalog groups, empty categories and reference places, preserving explicit aliases', () => {
+  const op = { ...point, kind: 'gang', id: 'gang-synthetic-01' }
+  const { dataset } = importOpenGta6Map({
+    ...input,
+    categoryKeys: 'catalog',
+    categories: {
+      kinds: [
+        ...categories.kinds,
+        { ...categories.kinds[0], key: 'gang', group: 'Crime' },
+        { ...categories.kinds[0], key: 'empty' },
+      ],
+    },
+    locations: [point, op],
+    places: [
+      service,
+      {
+        ...service,
+        id: 'synthetic-alias',
+        same_as: op.id,
+        name: 'Apelido sintético',
+      },
+    ],
+  })
+  expect(dataset.categories).toEqual([
+    expect.objectContaining({
+      id: 'open-gta6-map:fixture',
+      group: 'Collectibles',
+      trackable: true,
+    }),
+    expect.objectContaining({
+      id: 'open-gta6-map:services',
+      group: 'Places',
+      trackable: false,
+    }),
+    expect.objectContaining({
+      id: 'open-gta6-map:gang',
+      group: 'Crime',
+      name: 'Operações ilegais',
+    }),
+    expect.objectContaining({ id: 'open-gta6-map:empty' }),
+  ])
+  expect(dataset.collectibles).toHaveLength(3)
+  expect(
+    dataset.collectibles.find(({ sourceId }) => sourceId === op.id)?.aliases,
+  ).toEqual([{ id: 'synthetic-alias', name: 'Apelido sintético' }])
+})
