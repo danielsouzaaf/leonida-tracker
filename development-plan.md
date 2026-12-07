@@ -431,13 +431,13 @@ Implementação e verificações locais concluídas. O workflow está configurad
 
 ### Phase 2 — Progress and checklist
 
-- [ ] Implementar progress store.
-- [ ] Implementar persistência.
-- [ ] Implementar dashboard de progresso.
-- [ ] Implementar checklist.
-- [ ] Implementar filtros.
-- [ ] Implementar busca.
-- [ ] Implementar ação de desfazer.
+- [x] Implementar progress store.
+- [x] Implementar persistência.
+- [x] Implementar dashboard de progresso.
+- [x] Implementar checklist.
+- [x] Implementar filtros.
+- [x] Implementar busca.
+- [x] Implementar ação de desfazer.
 
 Acceptance criteria:
 
@@ -445,6 +445,8 @@ Acceptance criteria:
 - Progresso permanece após reload.
 - Filtros não alteram o total real de itens.
 - Checklist funciona sem depender do mapa.
+
+Implementação e verificações locais concluídas com a fixture demonstrativa. O progresso usa a chave versionada do navegador. A restauração dos filtros após recarregar será tratada com a persistência da visualização do mapa.
 
 ### Phase 3 — Interactive map
 

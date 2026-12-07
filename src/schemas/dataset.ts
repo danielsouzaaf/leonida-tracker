@@ -93,3 +93,5 @@ export const datasetSchema = z
       }
     })
   })
+
+export type Dataset = z.infer<typeof datasetSchema>

@@ -5,3 +5,25 @@
     @apply bg-zinc-950 text-zinc-100 antialiased;
   }
 }
+
+@layer base {
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-pink-400;
+  }
+
+  input[type='checkbox'] {
+    @apply size-4 shrink-0 accent-pink-400;
+  }
+
+  progress::-webkit-progress-bar {
+    @apply bg-zinc-800;
+  }
+
+  progress::-webkit-progress-value {
+    @apply bg-pink-400;
+  }
+
+  progress::-moz-progress-bar {
+    @apply bg-pink-400;
+  }
+}
