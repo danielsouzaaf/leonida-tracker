@@ -9,7 +9,18 @@ export const userProgressSchema = z
   .object({
     schemaVersion: z.literal(1),
     datasetVersion: z.string().min(1),
-    collected: z.record(z.string().min(1), progressEntrySchema),
+    collected: z
+      .unknown()
+      .refine(
+        (value) =>
+          typeof value !== 'object' ||
+          value === null ||
+          !Object.hasOwn(value, '__proto__'),
+        {
+          message: 'O backup contém um identificador reservado.',
+        },
+      )
+      .pipe(z.record(z.string().min(1), progressEntrySchema)),
     updatedAt: z.iso.datetime({ offset: true }),
   })
   .superRefine(({ collected }, ctx) => {
@@ -23,3 +34,6 @@ export const userProgressSchema = z
       }
     }
   })
+
+export type UserProgress = z.infer<typeof userProgressSchema>
+export type Collected = UserProgress['collected']

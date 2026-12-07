@@ -11,6 +11,12 @@ npm ci
 npm run dev
 ```
 
+## Backup do progresso
+
+Abra **Backup do progresso** para baixar um JSON ou conferir a prévia de um arquivo antes de importar. **Mesclar progresso** mantém as marcações dos dois conjuntos e usa a data de coleta mais antiga para IDs repetidos. A substituição e a exclusão exigem confirmação.
+
+Os IDs fora do catálogo aparecem na prévia e continuam guardados no progresso após a importação. O formato exportado usa `schemaVersion: 1`. A migração aceita arquivos `schemaVersion: 0` que contenham os mesmos campos de progresso, mantendo IDs e datas. Outras versões são rejeitadas.
+
 ## Validação
 
 ```sh

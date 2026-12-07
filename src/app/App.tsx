@@ -5,6 +5,7 @@ import { FilterPanel } from '../features/checklist/FilterPanel'
 import { useFilters } from '../features/checklist/filters'
 import { getChecklist } from '../features/checklist/model'
 import { CollectibleMap } from '../features/map/CollectibleMap'
+import { BackupPanel } from '../features/progress/BackupPanel'
 import { getProgress } from '../features/progress/model'
 import { ProgressSummary } from '../features/progress/ProgressSummary'
 import { dataset, progressStore } from './data'
@@ -96,6 +97,7 @@ export function App() {
               dispositivos.
             </p>
           </div>
+          <BackupPanel />
         </aside>
         {view === 'map' ? (
           <CollectibleMap

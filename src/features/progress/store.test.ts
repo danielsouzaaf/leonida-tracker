@@ -94,3 +94,75 @@ it('preserves changes from another store when marking or undoing an item', () =>
     'demo-item-2',
   ])
 })
+
+it('exports progress for import in a fresh store and retains unknown items', () => {
+  const source = setup().open()
+  source.getState().markCollected('item-from-another-dataset')
+  const target = setup()
+  expect(
+    target
+      .open()
+      .getState()
+      .importProgress(JSON.parse(source.getState().exportProgress()), 'merge'),
+  ).toBe('saved')
+  expect(
+    target.open().getState().isCollected('item-from-another-dataset'),
+  ).toBe(true)
+})
+
+it('leaves progress and stored bytes untouched after invalid import', () => {
+  const { open, records } = setup()
+  const store = open()
+  store.getState().markCollected('demo-item-1')
+  const before = records.get(progressKey)
+  expect(store.getState().importProgress({ schemaVersion: 2 }, 'replace')).toBe(
+    'invalid',
+  )
+  expect(records.get(progressKey)).toBe(before)
+  expect(store.getState().isCollected('demo-item-1')).toBe(true)
+})
+
+it('replaces and resets saved progress while clearing the previous undo', () => {
+  const { open } = setup()
+  const store = open()
+  const backup = JSON.parse(store.getState().exportProgress())
+  store.getState().markCollected('demo-item-1')
+  expect(store.getState().importProgress(backup, 'replace')).toBe('saved')
+  store.getState().undoLastAction()
+  expect(open().getState().isCollected('demo-item-1')).toBe(false)
+  store.getState().markCollected('demo-item-2')
+  expect(store.getState().resetProgress()).toBe('saved')
+  expect(open().getState().progress.collected).toEqual({})
+})
+
+it('requires replacement or reset to recover unreadable stored progress', () => {
+  const { records, open } = setup()
+  records.set(progressKey, '{invalid')
+  const store = open()
+  const backup = JSON.parse(store.getState().exportProgress())
+  expect(store.getState().importProgress(backup, 'merge')).toBe('unreadable')
+  expect(records.get(progressKey)).toBe('{invalid')
+  expect(store.getState().importProgress(backup, 'replace')).toBe('saved')
+  expect(open().getState().storageProblem).toBeNull()
+})
+
+it('keeps in-memory progress if a bulk write fails', () => {
+  let raw: string | null = null
+  let fail = false
+  const store = createProgressStore(
+    'demo-1',
+    () => ({
+      getItem: () => raw,
+      setItem: (_key, value) => {
+        if (fail) throw new Error('quota')
+        raw = value
+      },
+    }),
+    now,
+  )
+  store.getState().markCollected('alpha')
+  fail = true
+  expect(store.getState().resetProgress()).toBe('unavailable')
+  expect(store.getState().isCollected('alpha')).toBe(true)
+  expect(raw).toContain('alpha')
+})

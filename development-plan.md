@@ -471,12 +471,12 @@ Implementação e verificações locais concluídas com a fixture e uma camada o
 
 ### Phase 4 — Backup and recovery
 
-- [ ] Implementar exportação JSON.
-- [ ] Implementar importação JSON.
-- [ ] Implementar validação.
-- [ ] Implementar merge de progresso.
-- [ ] Implementar reset com confirmação.
-- [ ] Implementar migrações.
+- [x] Implementar exportação JSON.
+- [x] Implementar importação JSON.
+- [x] Implementar validação.
+- [x] Implementar merge de progresso.
+- [x] Implementar reset com confirmação.
+- [x] Implementar migrações.
 
 Acceptance criteria:
 
@@ -484,6 +484,8 @@ Acceptance criteria:
 - Arquivos inválidos não alteram dados existentes.
 - IDs desconhecidos são tratados explicitamente.
 - Ações destrutivas exigem confirmação.
+
+Implementação e verificações locais concluídas. A importação valida e mostra a prévia antes de gravar, preserva IDs fora do catálogo e migra arquivos v0 compatíveis para v1. A mesclagem mantém a data mais antiga de coleta por ID. Substituição e exclusão exigem confirmação.
 
 ### Phase 5 — Production dataset
 

@@ -1,16 +1,18 @@
 import { createStore } from 'zustand/vanilla'
-import type { z } from 'zod'
-import { userProgressSchema } from '../../schemas/progress'
+import type { Collected, UserProgress } from '../../schemas/progress'
+import { mergeCollected, parseProgress } from './backup'
+
+export type { Collected } from '../../schemas/progress'
 
 export const progressKey = 'leonida-tracker:progress:v1'
 
-type UserProgress = z.infer<typeof userProgressSchema>
-export type Collected = UserProgress['collected']
 type Entry = Collected[string]
 type StorageAccess = () => Pick<Storage, 'getItem' | 'setItem'>
 type StorageProblem = 'invalid' | 'unavailable'
 
 type Change = { id: string; before?: Entry; after?: Entry }
+type WriteResult = 'saved' | 'unavailable'
+export type ImportResult = WriteResult | 'invalid' | 'unreadable'
 type ProgressStore = {
   progress: UserProgress
   storageProblem: StorageProblem | null
@@ -20,6 +22,9 @@ type ProgressStore = {
   markUncollected: (id: string) => void
   toggleCollected: (id: string) => void
   undoLastAction: () => void
+  exportProgress: () => string
+  importProgress: (input: unknown, mode: 'merge' | 'replace') => ImportResult
+  resetProgress: () => WriteResult
 }
 
 function readProgress(storage: StorageAccess, fallback: UserProgress) {
@@ -33,7 +38,7 @@ function readProgress(storage: StorageAccess, fallback: UserProgress) {
 
   try {
     return {
-      progress: userProgressSchema.parse(JSON.parse(raw)),
+      progress: parseProgress(JSON.parse(raw)),
       storageProblem: null,
     }
   } catch {
@@ -78,15 +83,24 @@ export function createProgressStore(
         collected,
         updatedAt: now(),
       }
-      let { storageProblem } = base
-      if (!storageProblem) {
-        try {
-          storage().setItem(progressKey, JSON.stringify(progress))
-        } catch {
-          storageProblem = 'unavailable'
-        }
-      }
+      const storageProblem =
+        base.storageProblem ?? (write(progress) ? null : 'unavailable')
       set({ progress, storageProblem, lastChange })
+    }
+
+    function write(progress: UserProgress) {
+      try {
+        storage().setItem(progressKey, JSON.stringify(progress))
+        return true
+      } catch {
+        return false
+      }
+    }
+
+    function replace(progress: UserProgress): WriteResult {
+      if (!write(progress)) return 'unavailable'
+      set({ progress, storageProblem: null, lastChange: null })
+      return 'saved'
     }
 
     function mark(id: string, collected?: boolean) {
@@ -109,6 +123,31 @@ export function createProgressStore(
       markCollected: (id) => mark(id, true),
       markUncollected: (id) => mark(id, false),
       toggleCollected: (id) => mark(id),
+      exportProgress: () => JSON.stringify(current().progress, null, 2),
+      importProgress: (input, mode) => {
+        let imported
+        try {
+          imported = parseProgress(input)
+        } catch {
+          return 'invalid'
+        }
+
+        if (mode === 'replace') return replace(imported)
+
+        const base = current()
+        if (base.storageProblem === 'invalid') return 'unreadable'
+        if (base.storageProblem === 'unavailable') return 'unavailable'
+        return replace({
+          ...base.progress,
+          datasetVersion,
+          collected: mergeCollected(
+            base.progress.collected,
+            imported.collected,
+          ),
+          updatedAt: now(),
+        })
+      },
+      resetProgress: () => replace({ ...empty, updatedAt: now() }),
       undoLastAction: () => {
         const change = get().lastChange
         if (!change) return
