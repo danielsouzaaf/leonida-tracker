@@ -505,7 +505,7 @@ Acceptance criteria:
 - Origem documentada.
 - Nenhum dado demonstrativo apresentado como real.
 
-O adaptador do Open GTA 6 Map e a validação local estão implementados. A auditoria gerou um candidato com 326 registros de duas categorias. A camada YANIS V18 tem licenciamento declarado e cobertura de grade para o recorte. A aprovação depende da calibração visual, da conferência de uma amostra em jogo e da revisão de possíveis duplicatas. A aplicação ainda usa a fixture demonstrativa. Consulte a [auditoria de fontes](docs/DATA_SOURCES.md#auditoria-do-candidato-de-produção).
+O adaptador do Open GTA 6 Map e a validação local estão implementados. A auditoria gerou um candidato com 326 registros de duas categorias. A camada YANIS V18 tem licenciamento declarado e cobertura de grade para o recorte. A sobreposição foi inspecionada em seis pontos. Fontes editoriais descrevem dois fragmentos em Capri, mas divergem na direção entre eles. A aprovação do recorte depende de evidência em jogo para essa dupla e para pontos fora de Capri. A aplicação ainda usa a fixture demonstrativa. Consulte a [auditoria de fontes](docs/DATA_SOURCES.md#auditoria-do-candidato-de-produção).
 
 ### Phase 6 — Mobile and performance
 

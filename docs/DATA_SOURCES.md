@@ -38,7 +38,26 @@ Cada ID interno usa `open-gta6-map:<id-da-origem>`, sem incorporar o nome, as co
 
 O **YANIS V18** é um candidato para a próxima verificação visual. O [repositório do GTADB](https://github.com/rolux/gtadb.org) autoriza uso dos tiles e orienta trabalhar com uma cópia do repositório. O [LICENSE-DATA da revisão consultada](https://github.com/rolux/gtadb.org/blob/2e9e194b497d7a1a7da4f2288c1065dc0b913e80/LICENSE-DATA) declara CC BY 4.0 para dados e imagens, salvo indicação em contrário. A atribuição inclui Yanis, GTADB e seus colaboradores. É preciso conferir o conteúdo das peças escolhidas e excluir fotografias ou miniaturas de terceiros que porventura façam parte do painel de referência. [Créditos do mosaico YANIS V18](https://gtasauce.com/map/credits)
 
-A [configuração da camada na revisão 2e9e194](https://github.com/rolux/gtadb.org/blob/2e9e194b497d7a1a7da4f2288c1065dc0b913e80/maps/maps.js) descreve uma grade de 32.768 metros com origem no centro e tiles de 256 px. No zoom 2, um tile abrange 64 unidades do Open GTA 6 Map. Todos os 326 pontos do recorte caem no intervalo declarado dos tiles YANIS V18 nesse zoom, em 38 células distintas. Esse teste verifica cobertura e orientação da grade. A validação do ponto sobre a arte e a conferência de uma amostra em jogo, inclusive do par de meteoritos, seguem pendentes.
+A [configuração da camada na revisão 2e9e194](https://github.com/rolux/gtadb.org/blob/2e9e194b497d7a1a7da4f2288c1065dc0b913e80/maps/maps.js) descreve uma grade de 32.768 metros com origem no centro e tiles de 256 px. No zoom 2, um tile abrange 64 unidades do Open GTA 6 Map. Todos os 326 pontos do recorte caem no intervalo declarado dos tiles YANIS V18 nesse zoom, em 38 células distintas. Esse teste verifica cobertura e orientação da grade. A inspeção visual de uma amostra sobre a arte está registrada abaixo. A conferência em jogo segue pendente.
+
+### Inspeção visual no YANIS V18
+
+Na revisão `2e9e194b497d7a1a7da4f2288c1065dc0b913e80`, foram conferidos 38 arquivos JPEG de 256 × 256 no zoom 2, um para cada célula ocupada pelo recorte, e 14 arquivos no zoom 4 para a inspeção de detalhe. Os arquivos vieram do repositório GitHub do GTADB e ficaram fora dos assets da aplicação.
+
+Para recortes no zoom 4, multiplicar `x` e `y` por 16 e dividir por 256, arredondando para baixo, para obter coluna e linha respectivamente. Os arquivos de origem usam o caminho `4/4,<linha>,<coluna>.jpg`. O ponto dentro do tile é o resto da divisão por 256 em cada eixo. A sobreposição foi renderizada no Chromium e inspecionada nos seis pontos abaixo. As observações descrevem a arte comunitária, cuja escala e generalização não permitem identificar cada objeto individual.
+
+| ID na origem | Coordenadas no Open GTA 6 Map | Inspeção sobre o YANIS V18 |
+| --- | --- | --- |
+| `message-bottle-003` | `422.4, 688.1` | Posição costeira em uma ilhota na região de Key Lento. |
+| `message-bottle-006` | `450.3, 657.6` | Posição na extremidade leste de uma faixa de areia na região de Key Lento. |
+| `meteorite-020` | `312.53125, 490.28125` | Posição junto a uma ilhota no curso d’água de Capri. A fonte associa o item a um acampamento à beira do rio. |
+| `meteorite-022` | `287.59375, 478.9375` | Posição na faixa de areia em Capri, separada de `meteorite-023` por aproximadamente 24 m. |
+| `meteorite-023` | `287.875, 478.25` | Posição na mesma praia, um pouco a nordeste de `meteorite-022`. |
+| `meteorite-043` | `423.71875, 223.90625` | Posição na margem norte de uma península. A origem cita um barco virado como referência local e não informa a região. |
+
+O [GTABase](https://www.gtabase.com/gta-6/map/?feature=meteorite) e o [GTA Walkthrough](https://gta-walkthrough.com/gta-6-meteorite-locations/#central-leonida) descrevem dois fragmentos junto à festa em Capri: um na transição entre grama e areia e outro junto à linha d’água. As descrições apoiam a decisão de manter os dois IDs separados. A precisão de cada pino ainda requer evidência em jogo, pois existe divergência na direção relativa em outra referência que coloca o terceiro para sudoeste do segundo. [MapPulse — Capri 2](https://mappulse.gg/gta-6/meteorites/meteorite-fragment-capri-2)
+
+Para resolver a divergência, a evidência mais útil é uma captura do mapa do jogo vinculada a cada coleta dos dois fragmentos de Capri. Para completar a amostra fora de Capri, registrar também uma coleta de garrafa perto de Key Lento e o ponto ao norte associado ao barco virado. Esses registros devem identificar a posição no mapa e o item coletado.
 
 ### Reprodução local
 
