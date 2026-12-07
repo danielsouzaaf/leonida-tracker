@@ -20,6 +20,11 @@ test('shows the community map without horizontal overflow on mobile', async ({
     () => document.documentElement.scrollWidth > window.innerWidth,
   )
   expect(hasOverflow).toBe(false)
+  const zoom = await page
+    .getByRole('button', { name: 'Aproximar' })
+    .boundingBox()
+  expect(zoom?.width).toBeGreaterThanOrEqual(44)
+  expect(zoom?.height).toBeGreaterThanOrEqual(44)
 })
 
 test('marks, restores, filters, unmarks and undoes a checklist item', async ({
@@ -63,28 +68,37 @@ test('marks, restores, filters, unmarks and undoes a checklist item', async ({
   await expect(progress).toHaveAttribute('max', '326')
 })
 
-test('shares progress and filters with the map and restores the viewport', async ({
+test('uses mobile sheets and restores filters and the viewport', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/')
+  const navigation = page.getByRole('navigation', { name: 'Visualização' })
+  const filters = page.getByRole('button', { name: 'Filtros', exact: true })
+  const search = page.getByRole('searchbox', { name: 'Buscar colecionáveis' })
+  const hide = page.getByRole('checkbox', { name: 'Ocultar coletados' })
+  const first = page.locator(
+    '.leaflet-marker-icon[title="Message in a Bottle 1"]',
+  )
+  const second = page.locator(
+    '.leaflet-marker-icon[title="Message in a Bottle 2"]',
+  )
   await expect(page.locator('.tracker-cluster').first()).toBeVisible()
-  await page
-    .getByRole('searchbox', { name: 'Buscar colecionáveis' })
-    .fill('message-bottle-00')
 
-  const first = page.getByRole('button', {
-    name: 'Message in a Bottle 1',
-    exact: true,
-  })
-  const second = page.getByRole('button', {
-    name: 'Message in a Bottle 2',
-    exact: true,
-  })
+  await filters.click()
+  await expect(page.getByRole('dialog', { name: 'Filtros' })).toBeVisible()
+  await search.fill('message-bottle-00')
+  await page.keyboard.press('Escape')
+  await expect(filters).toBeFocused()
   await expect(first).toBeVisible()
   await expect(second).toBeVisible()
+  const nav = await navigation.boundingBox()
+  expect(nav?.y).toBeGreaterThan(700)
+  expect(nav?.height).toBeGreaterThanOrEqual(44)
 
-  await page.getByRole('button', { name: 'Checklist', exact: true }).click()
+  await navigation
+    .getByRole('button', { name: 'Checklist', exact: true })
+    .click()
   const checkbox = page.getByRole('checkbox', {
     name: 'Message in a Bottle 1',
     exact: true,
@@ -93,10 +107,8 @@ test('shares progress and filters with the map and restores the viewport', async
   await page
     .getByRole('button', { name: 'Localizar Message in a Bottle 1 no mapa' })
     .click()
-  await expect(
-    page.getByRole('heading', { name: 'Message in a Bottle 1', exact: true }),
-  ).toBeVisible()
-  const unmark = page.getByRole('button', { name: 'Desmarcar como coletado' })
+  const details = page.getByRole('dialog', { name: 'Message in a Bottle 1' })
+  await expect(details).toBeVisible()
   const view = () =>
     page.evaluate(() => localStorage.getItem('leonida-tracker:map:v1'))
   await expect.poll(view).not.toBeNull()
@@ -109,36 +121,40 @@ test('shares progress and filters with the map and restores the viewport', async
     })
   const beforePosition = await markerPosition()
 
-  await unmark.click()
-  await expect(
-    page.getByRole('progressbar', { name: 'Progresso geral' }),
-  ).toHaveAttribute('value', '0')
+  await details.getByRole('button', { name: 'Desmarcar como coletado' }).click()
   expect(await view()).toBe(beforeMark)
   expect(await markerPosition()).toEqual(beforePosition)
+  await details.getByRole('button', { name: 'Marcar como coletado' }).click()
+  await details.getByRole('button', { name: 'Fechar detalhes' }).click()
 
-  await page.getByRole('button', { name: 'Marcar como coletado' }).click()
-  await page.getByRole('checkbox', { name: 'Ocultar coletados' }).check()
+  await filters.click()
+  await hide.check()
   await expect(first).toHaveCount(0)
-  await page
-    .getByRole('searchbox', { name: 'Buscar colecionáveis' })
-    .fill('message-bottle-003')
+  await search.fill('message-bottle-003')
   await page.reload()
-  await expect(
-    page.getByRole('checkbox', { name: 'Ocultar coletados' }),
-  ).toBeChecked()
-  await expect(
-    page.getByRole('searchbox', { name: 'Buscar colecionáveis' }),
-  ).toHaveValue('message-bottle-003')
+  await filters.click()
+  await expect(hide).toBeChecked()
+  await expect(search).toHaveValue('message-bottle-003')
   await expect(first).toHaveCount(0)
   await expect(second).toBeAttached()
-  await page
-    .getByRole('searchbox', { name: 'Buscar colecionáveis' })
-    .fill('message-bottle-00')
-  await page.getByRole('checkbox', { name: 'Ocultar coletados' }).uncheck()
+  await search.fill('message-bottle-00')
+  await hide.uncheck()
+  await page.getByRole('button', { name: 'Fechar filtros' }).click()
   await expect.poll(markerPosition).toEqual(beforePosition)
 
-  await page.getByRole('button', { name: 'Checklist', exact: true }).click()
+  await navigation
+    .getByRole('button', { name: 'Checklist', exact: true })
+    .click()
   await expect(checkbox).toBeChecked()
+  await navigation
+    .getByRole('button', { name: 'Progresso', exact: true })
+    .click()
+  await expect(
+    page.getByRole('progressbar', { name: 'Progresso geral' }),
+  ).toHaveAttribute('value', '1')
+  await expect(
+    page.getByText('Backup do progresso', { exact: true }),
+  ).toBeVisible()
 })
 
 test('opens marker details with the keyboard and changes zoom on desktop', async ({

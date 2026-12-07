@@ -509,14 +509,14 @@ Concluída com um recorte de 326 itens de duas categorias e a camada comunitári
 
 ### Phase 6 — Mobile and performance
 
-- [ ] Implementar bottom navigation.
-- [ ] Implementar bottom sheets.
-- [ ] Ajustar áreas de toque.
-- [ ] Otimizar marcadores.
-- [ ] Implementar lazy loading.
-- [ ] Revisar acessibilidade.
-- [ ] Testar datasets grandes.
-- [ ] Configurar PWA.
+- [x] Implementar bottom navigation.
+- [x] Implementar bottom sheets.
+- [x] Ajustar áreas de toque.
+- [x] Otimizar marcadores.
+- [x] Implementar lazy loading.
+- [x] Revisar acessibilidade.
+- [x] Testar datasets grandes.
+- [x] Configurar PWA.
 
 Acceptance criteria:
 
@@ -525,6 +525,8 @@ Acceptance criteria:
 - Filtros e detalhes acessíveis no celular.
 - Aplicação responsiva com milhares de itens.
 - Progresso disponível offline após carregamento dos recursos necessários.
+
+Implementação e verificações locais concluídas no Chromium. Em uma execução com viewport de 360 px e um catálogo sintético de 5.000 itens, o mapa abriu com 45 marcadores ou grupos no DOM e o checklist renderizou 50 linhas inicialmente. A primeira renderização dos grupos levou cerca de 0,86 s no ambiente local. Os testes confirmaram navegação e foco por teclado, áreas de toque de 44 px e carregamento do mapa e gravação de progresso sem rede após o precache.
 
 ### Phase 7 — Deployment
 

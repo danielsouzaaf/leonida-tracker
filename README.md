@@ -11,6 +11,19 @@ npm ci
 npm run dev
 ```
 
+## Uso no celular e offline
+
+No celular, use a barra inferior para alternar entre mapa, checklist e progresso. O botão **Filtros** abre um painel na parte inferior. Selecionar um marcador abre os detalhes no mesmo formato.
+
+O modo offline é preparado na versão compilada. Para testar localmente:
+
+```sh
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4174
+```
+
+Abra o aplicativo uma vez com rede e aguarde o navegador instalar o service worker. O mapa, o checklist e os dados ficam no cache do dispositivo. As novas marcações continuam salvas no navegador sem rede. A opção de instalação aparece no menu dos navegadores compatíveis.
+
 ## Backup do progresso
 
 Abra **Backup do progresso** para baixar um JSON ou conferir a prévia de um arquivo antes de importar. **Mesclar progresso** mantém as marcações dos dois conjuntos e usa a data de coleta mais antiga para IDs repetidos. A substituição e a exclusão exigem confirmação.

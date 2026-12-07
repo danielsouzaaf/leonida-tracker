@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, useState } from 'react'
+import { lazy, Suspense, useMemo, useRef, useState } from 'react'
 import { useStore } from 'zustand'
 import { Checklist } from '../features/checklist/Checklist'
 import { FilterPanel } from '../features/checklist/FilterPanel'
@@ -7,12 +7,21 @@ import { getChecklist } from '../features/checklist/model'
 import { BackupPanel } from '../features/progress/BackupPanel'
 import { getProgress } from '../features/progress/model'
 import { ProgressSummary } from '../features/progress/ProgressSummary'
+import { BottomSheet } from './BottomSheet'
 import { dataset, progressStore } from './data'
+import { useMobileLayout } from './useMobileLayout'
 
 const CollectibleMap = lazy(async () => {
   const { CollectibleMap } = await import('../features/map/CollectibleMap')
   return { default: CollectibleMap }
 })
+
+const views = [
+  ['map', 'Mapa'],
+  ['checklist', 'Checklist'],
+  ['progress', 'Progresso'],
+] as const
+type View = (typeof views)[number][0]
 
 export function App() {
   const collected = useStore(progressStore, (state) => state.progress.collected)
@@ -20,26 +29,54 @@ export function App() {
     progressStore,
     (state) => state.storageProblem,
   )
-
   const canUndo = useStore(progressStore, (state) => state.lastChange !== null)
-  const [view, setView] = useState<'map' | 'checklist'>('map')
+  const [view, setView] = useState<View>('map')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [focusId, setFocusId] = useState<string | null>(null)
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const header = useRef<HTMLElement>(null)
   const viewNav = useRef<HTMLElement>(null)
+  const filterButton = useRef<HTMLButtonElement>(null)
+  const mobile = useMobileLayout()
   const filters = useFilters()
-  const groups = getChecklist(dataset, filters, collected)
+  const groups = useMemo(
+    () => getChecklist(dataset, filters, collected),
+    [filters, collected],
+  )
+  const progress = useMemo(() => getProgress(dataset, collected), [collected])
+
+  function switchView(option: View) {
+    setView(option)
+    setFocusId(null)
+    setSelectedId(null)
+    setFiltersOpen(false)
+    header.current?.scrollIntoView?.({ block: 'start' })
+  }
 
   function locate(id: string) {
     setSelectedId(id)
     setFocusId(id)
     setView('map')
-    viewNav.current?.scrollIntoView?.({ block: 'nearest' })
+    header.current?.scrollIntoView?.({ block: 'start' })
     viewNav.current?.querySelector('button')?.focus({ preventScroll: true })
   }
 
+  const progressPanel = (
+    <>
+      <ProgressSummary progress={progress} />
+      <p className="text-xs leading-relaxed text-zinc-400">
+        O progresso fica neste navegador, sem sincronização entre dispositivos.
+      </p>
+      <BackupPanel />
+    </>
+  )
+
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6 sm:px-8 sm:py-10">
-      <header className="mb-6 border-b border-zinc-800 pb-5">
+    <main className="mx-auto max-w-6xl px-4 pt-5 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:px-8 md:py-10">
+      <header
+        ref={header}
+        className="mb-4 border-b border-zinc-800 pb-3 md:mb-6 md:pb-5"
+      >
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           Leonida Tracker
         </h1>
@@ -51,22 +88,32 @@ export function App() {
         <nav
           ref={viewNav}
           aria-label="Visualização"
-          className="mt-4 flex flex-wrap gap-2"
+          className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-3 gap-2 border-t border-zinc-800 bg-zinc-950 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:static md:mt-4 md:flex md:flex-wrap md:border-0 md:p-0"
         >
-          {(['map', 'checklist'] as const).map((option) => (
+          {views.map(([option, label]) => (
             <button
               key={option}
               type="button"
               aria-pressed={view === option}
-              onClick={() => {
-                setView(option)
-                setFocusId(null)
-              }}
-              className="min-h-11 rounded-lg border border-zinc-700 px-4 text-sm font-medium aria-pressed:border-pink-300 aria-pressed:bg-pink-300 aria-pressed:text-zinc-950"
+              onClick={() => switchView(option)}
+              className="min-h-11 rounded-lg border border-zinc-700 px-2 text-sm font-medium aria-pressed:border-pink-300 aria-pressed:bg-pink-300 aria-pressed:text-zinc-950 md:px-4"
             >
-              {option === 'map' ? 'Mapa' : 'Checklist'}
+              {label}
             </button>
           ))}
+        </nav>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3">
+          {mobile && view !== 'progress' && (
+            <button
+              type="button"
+              ref={filterButton}
+              aria-haspopup="dialog"
+              onClick={() => setFiltersOpen(true)}
+              className="min-h-11 rounded-lg border border-zinc-700 px-3 text-sm text-zinc-100"
+            >
+              Filtros
+            </button>
+          )}
           <button
             type="button"
             disabled={!canUndo}
@@ -75,7 +122,7 @@ export function App() {
           >
             Desfazer última marcação
           </button>
-        </nav>
+        </div>
       </header>
       {storageProblem && (
         <p
@@ -89,45 +136,54 @@ export function App() {
           recarregar a página.
         </p>
       )}
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-        <aside
-          className={
-            view === 'map' ? 'order-2 grid gap-4 lg:order-none' : 'grid gap-4'
-          }
+      {mobile && filtersOpen && view !== 'progress' && (
+        <BottomSheet
+          title="Filtros"
+          closeLabel="Fechar filtros"
+          onClose={() => {
+            setFiltersOpen(false)
+            filterButton.current?.focus({ preventScroll: true })
+          }}
         >
           <FilterPanel showSort={view === 'checklist'} />
-          <div>
-            <ProgressSummary progress={getProgress(dataset, collected)} />
-            <p className="mt-3 text-xs leading-relaxed text-zinc-400">
-              O progresso fica neste navegador, sem sincronização entre
-              dispositivos.
-            </p>
-          </div>
-          <BackupPanel />
-        </aside>
-        {view === 'map' ? (
-          <Suspense
-            fallback={
-              <p
-                role="status"
-                className="h-[clamp(19rem,48svh,34rem)] p-4 text-sm text-zinc-300"
-              >
-                Carregando mapa…
-              </p>
-            }
-          >
-            <CollectibleMap
+        </BottomSheet>
+      )}
+      {view === 'progress' ? (
+        <div className="grid max-w-xl gap-4">{progressPanel}</div>
+      ) : (
+        <div className="grid items-start gap-6 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+          {!mobile && (
+            <aside className="grid gap-4">
+              <FilterPanel showSort={view === 'checklist'} />
+              {progressPanel}
+            </aside>
+          )}
+          {view === 'map' ? (
+            <Suspense
+              fallback={
+                <p role="status" className="min-h-80 p-4 text-sm text-zinc-300">
+                  Carregando mapa…
+                </p>
+              }
+            >
+              <CollectibleMap
+                groups={groups}
+                collected={collected}
+                selectedId={selectedId}
+                focusId={focusId}
+                onSelect={setSelectedId}
+                mobile={mobile}
+              />
+            </Suspense>
+          ) : (
+            <Checklist
               groups={groups}
               collected={collected}
-              selectedId={selectedId}
-              focusId={focusId}
-              onSelect={setSelectedId}
+              onLocate={locate}
             />
-          </Suspense>
-        ) : (
-          <Checklist groups={groups} collected={collected} onLocate={locate} />
-        )}
-      </div>
+          )}
+        </div>
+      )}
     </main>
   )
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { memo, useEffect, useMemo } from 'react'
 import { CRS, divIcon, latLngBounds } from 'leaflet'
 import {
   ImageOverlay,
@@ -10,6 +10,7 @@ import {
 import MarkerClusterGroup from 'react-leaflet-cluster'
 import 'react-leaflet-cluster/dist/assets/MarkerCluster.css'
 import 'leaflet/dist/leaflet.css'
+import { BottomSheet } from '../../app/BottomSheet'
 import { dataset, mapViewStore, progressStore } from '../../app/data'
 import type { getChecklist } from '../checklist/model'
 import type { Collected } from '../progress/store'
@@ -51,7 +52,7 @@ function MapEvents({
   return null
 }
 
-function ItemMarker({
+const ItemMarker = memo(function ItemMarker({
   item,
   category,
   collected,
@@ -102,7 +103,7 @@ function ItemMarker({
       }}
     />
   )
-}
+})
 
 type Props = {
   groups: ReturnType<typeof getChecklist>
@@ -110,6 +111,7 @@ type Props = {
   selectedId: string | null
   focusId: string | null
   onSelect: (id: string | null) => void
+  mobile: boolean
 }
 
 export function CollectibleMap({
@@ -118,6 +120,7 @@ export function CollectibleMap({
   selectedId,
   focusId,
   onSelect,
+  mobile,
 }: Props) {
   const focus = dataset.collectibles.find(({ id }) => id === focusId)
   const selectedGroup = groups.find(({ items }) =>
@@ -159,7 +162,7 @@ export function CollectibleMap({
           scrollWheelZoom={false}
           zoomAnimation={false}
           zoomControl={false}
-          className="tracker-map z-0 h-[clamp(19rem,48svh,34rem)]"
+          className="tracker-map z-0 h-[max(18rem,calc(100dvh-16rem))] md:h-[clamp(19rem,48svh,34rem)]"
         >
           <ZoomControl zoomInTitle="Aproximar" zoomOutTitle="Afastar" />
           <ImageOverlay
@@ -171,7 +174,6 @@ export function CollectibleMap({
           {markers.length > 8 ? (
             <MarkerClusterGroup
               animate={false}
-              disableClusteringAtZoom={3}
               maxClusterRadius={32}
               showCoverageOnHover={false}
               iconCreateFunction={(group: { getChildCount: () => number }) =>
@@ -227,47 +229,81 @@ export function CollectibleMap({
       )}
 
       {selected && selectedGroup && (
-        <section
-          aria-labelledby="map-item-name"
-          className="mt-3 rounded-xl border border-zinc-800 bg-zinc-900 p-4"
-        >
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h2 id="map-item-name" className="text-lg font-semibold">
-                {selected.name}
-              </h2>
-              <p className="text-sm text-zinc-300">
-                {selected.region
-                  ? `${selectedGroup.category.name} · ${selected.region}`
-                  : selectedGroup.category.name}
-              </p>
-              <p className="mt-1 text-xs text-zinc-400">
-                {selected.sourceId ?? selected.id} ·{' '}
-                {isCollected ? 'Coletado' : 'Pendente'}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => onSelect(null)}
-              className="min-h-11 shrink-0 rounded-lg px-2 text-sm text-zinc-300 hover:bg-zinc-800"
-            >
-              Fechar detalhes
-            </button>
-          </div>
-          {selected.description && (
-            <p className="mt-3 text-sm">{selected.description}</p>
-          )}
-          <button
-            type="button"
-            onClick={() =>
-              progressStore.getState().toggleCollected(selected.id)
-            }
-            className="mt-3 min-h-11 rounded-lg bg-pink-300 px-4 text-sm font-semibold text-zinc-950 hover:bg-pink-200"
-          >
-            {isCollected ? 'Desmarcar como coletado' : 'Marcar como coletado'}
-          </button>
-        </section>
+        <ItemDetails
+          item={selected}
+          category={selectedGroup.category}
+          isCollected={isCollected}
+          mobile={mobile}
+          onClose={() => onSelect(null)}
+        />
       )}
+    </section>
+  )
+}
+
+function ItemDetails({
+  item,
+  category,
+  isCollected,
+  mobile,
+  onClose,
+}: {
+  item: Dataset['collectibles'][number]
+  category: Dataset['categories'][number]
+  isCollected: boolean
+  mobile: boolean
+  onClose: () => void
+}) {
+  const content = (
+    <>
+      <p className="text-sm text-zinc-300">
+        {category.name}
+        {item.region ? ` · ${item.region}` : ''}
+      </p>
+      <p className="mt-1 text-xs text-zinc-400">
+        {item.sourceId ?? item.id} · {isCollected ? 'Coletado' : 'Pendente'}
+      </p>
+      {item.description && <p className="mt-3 text-sm">{item.description}</p>}
+      <button
+        type="button"
+        onClick={() => progressStore.getState().toggleCollected(item.id)}
+        className="mt-3 min-h-11 rounded-lg bg-pink-300 px-4 text-sm font-semibold text-zinc-950 hover:bg-pink-200"
+      >
+        {isCollected ? 'Desmarcar como coletado' : 'Marcar como coletado'}
+      </button>
+    </>
+  )
+
+  if (mobile) {
+    return (
+      <BottomSheet
+        title={item.name}
+        closeLabel="Fechar detalhes"
+        onClose={onClose}
+      >
+        {content}
+      </BottomSheet>
+    )
+  }
+
+  return (
+    <section
+      aria-labelledby="map-item-name"
+      className="mt-3 rounded-xl border border-zinc-800 bg-zinc-900 p-4"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <h2 id="map-item-name" className="text-lg font-semibold">
+          {item.name}
+        </h2>
+        <button
+          type="button"
+          onClick={onClose}
+          className="min-h-11 shrink-0 rounded-lg px-2 text-sm text-zinc-300 hover:bg-zinc-800"
+        >
+          Fechar detalhes
+        </button>
+      </div>
+      {content}
     </section>
   )
 }

@@ -32,7 +32,7 @@
   background: #0e1c25;
 }
 
-.tracker-map .leaflet-control-zoom a {
+.tracker-map.leaflet-container .leaflet-control-zoom a {
   width: 44px;
   height: 44px;
   line-height: 44px;
@@ -41,7 +41,7 @@
   border-color: #3f3f46;
 }
 
-.tracker-map .leaflet-control-zoom a.leaflet-disabled {
+.tracker-map.leaflet-container .leaflet-control-zoom a.leaflet-disabled {
   color: #71717a;
 }
 

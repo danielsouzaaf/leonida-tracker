@@ -11,3 +11,13 @@ createRoot(root).render(
     <App />
   </StrictMode>,
 )
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  const worker = new URL(
+    `${import.meta.env.BASE_URL}sw.js`,
+    window.location.href,
+  )
+  void navigator.serviceWorker.register(worker).catch((error: unknown) => {
+    console.warn('Não foi possível preparar o acesso offline.', error)
+  })
+}
