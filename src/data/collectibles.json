@@ -1,0 +1,3646 @@
+{
+  "metadata": {
+    "datasetVersion": "open-gta6-map:fefde14c996b9592da3d68903b14982ef083363b:bottle,meteorite",
+    "isDemo": false,
+    "label": "Mapa comunitário",
+    "reviewStatus": "community",
+    "source": {
+      "name": "Open GTA 6 Map",
+      "url": "https://github.com/fbritoferreira/gta6/tree/fefde14c996b9592da3d68903b14982ef083363b/public/data",
+      "revision": "fefde14c996b9592da3d68903b14982ef083363b",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Dados do Open GTA 6 Map (fbritoferreira), CC BY 4.0",
+      "changes": "Seleção de categorias e normalização dos campos e IDs. Coordenadas preservadas. Mídia omitida."
+    }
+  },
+  "map": {
+    "width": 1024,
+    "height": 1024,
+    "minZoom": -2,
+    "maxZoom": 5,
+    "coordinateSystem": "open-gta6-map-top-left",
+    "imageBounds": {
+      "west": 160,
+      "north": 160,
+      "east": 630,
+      "south": 800
+    }
+  },
+  "categories": [
+    {
+      "id": "open-gta6-map:meteorite",
+      "name": "Meteorites",
+      "icon": "circle",
+      "color": "#b5179e",
+      "sortOrder": 0
+    },
+    {
+      "id": "open-gta6-map:bottle",
+      "name": "Messages in a bottle",
+      "icon": "circle",
+      "color": "#48cae4",
+      "sortOrder": 1
+    }
+  ],
+  "collectibles": [
+    {
+      "id": "open-gta6-map:message-bottle-001",
+      "categoryId": "open-gta6-map:bottle",
+      "name": "Message in a Bottle 6",
+      "coordinates": {
+        "x": 394.9,
+        "y": 695.3
+      },
+      "sourceId": "message-bottle-001",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=message-bottle-001"
+    },
+    {
+      "id": "open-gta6-map:message-bottle-002",
+      "categoryId": "open-gta6-map:bottle",
+      "name": "Message in a Bottle 1",
+      "region": "Key Lento",
+      "coordinates": {
+        "x": 413.8,
+        "y": 698.3
+      },
+      "sourceId": "message-bottle-002",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=message-bottle-002"
+    },
+    {
+      "id": "open-gta6-map:message-bottle-003",
+      "categoryId": "open-gta6-map:bottle",
+      "name": "Message in a Bottle 2",
+      "region": "Key Lento",
+      "coordinates": {
+        "x": 422.4,
+        "y": 688.1
+      },
+      "sourceId": "message-bottle-003",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=message-bottle-003"
+    },
+    {
+      "id": "open-gta6-map:message-bottle-004",
+      "categoryId": "open-gta6-map:bottle",
+      "name": "Message in a Bottle 3",
+      "region": "Key Lento",
+      "coordinates": {
+        "x": 423.4,
+        "y": 683
+      },
+      "sourceId": "message-bottle-004",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=message-bottle-004"
+    },
+    {
+      "id": "open-gta6-map:message-bottle-005",
+      "categoryId": "open-gta6-map:bottle",
+      "name": "Message in a Bottle 4",
+      "region": "Key Lento",
+      "coordinates": {
+        "x": 432.7,
+        "y": 671.4
+      },
+      "sourceId": "message-bottle-005",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=message-bottle-005"
+    },
+    {
+      "id": "open-gta6-map:message-bottle-006",
+      "categoryId": "open-gta6-map:bottle",
+      "name": "Message in a Bottle 5",
+      "region": "Key Lento",
+      "coordinates": {
+        "x": 450.3,
+        "y": 657.6
+      },
+      "sourceId": "message-bottle-006",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=message-bottle-006"
+    },
+    {
+      "id": "open-gta6-map:meteorite-001",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "region": "Key Lento",
+      "coordinates": {
+        "x": 422.9,
+        "y": 731.8
+      },
+      "sourceId": "meteorite-001",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-001"
+    },
+    {
+      "id": "open-gta6-map:meteorite-002",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "region": "Key Lento",
+      "coordinates": {
+        "x": 421,
+        "y": 736.7
+      },
+      "sourceId": "meteorite-002",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-002"
+    },
+    {
+      "id": "open-gta6-map:meteorite-003",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "region": "Key Lento",
+      "coordinates": {
+        "x": 422.2,
+        "y": 733.4
+      },
+      "sourceId": "meteorite-003",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-003"
+    },
+    {
+      "id": "open-gta6-map:meteorite-004",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "region": "Key Lento",
+      "coordinates": {
+        "x": 433.2,
+        "y": 719.2
+      },
+      "sourceId": "meteorite-004",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-004"
+    },
+    {
+      "id": "open-gta6-map:meteorite-005",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "region": "Key Lento",
+      "coordinates": {
+        "x": 455.7,
+        "y": 694.7
+      },
+      "sourceId": "meteorite-005",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-005"
+    },
+    {
+      "id": "open-gta6-map:meteorite-006",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 414.8,
+        "y": 316.7
+      },
+      "sourceId": "meteorite-006",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-006"
+    },
+    {
+      "id": "open-gta6-map:meteorite-007",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 338.9,
+        "y": 721.5
+      },
+      "sourceId": "meteorite-007",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-007"
+    },
+    {
+      "id": "open-gta6-map:meteorite-008",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 371.8,
+        "y": 744.6
+      },
+      "sourceId": "meteorite-008",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-008"
+    },
+    {
+      "id": "open-gta6-map:meteorite-009",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 305.2,
+        "y": 693.7
+      },
+      "sourceId": "meteorite-009",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-009"
+    },
+    {
+      "id": "open-gta6-map:meteorite-010",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite",
+      "coordinates": {
+        "x": 371.1,
+        "y": 655.7
+      },
+      "sourceId": "meteorite-010",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-010"
+    },
+    {
+      "id": "open-gta6-map:meteorite-011",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite (Dudz Island)",
+      "coordinates": {
+        "x": 322.5,
+        "y": 665.5
+      },
+      "sourceId": "meteorite-011",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-011"
+    },
+    {
+      "id": "open-gta6-map:meteorite-012",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 331.9,
+        "y": 706.3
+      },
+      "sourceId": "meteorite-012",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-012"
+    },
+    {
+      "id": "open-gta6-map:meteorite-013",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 321.1,
+        "y": 715
+      },
+      "sourceId": "meteorite-013",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-013"
+    },
+    {
+      "id": "open-gta6-map:meteorite-014",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 269.7,
+        "y": 701
+      },
+      "sourceId": "meteorite-014",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-014"
+    },
+    {
+      "id": "open-gta6-map:meteorite-015",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 426.1,
+        "y": 234.1
+      },
+      "sourceId": "meteorite-015",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-015"
+    },
+    {
+      "id": "open-gta6-map:meteorite-016",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 355,
+        "y": 298.8
+      },
+      "sourceId": "meteorite-016",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-016"
+    },
+    {
+      "id": "open-gta6-map:meteorite-017",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 377.2,
+        "y": 307
+      },
+      "sourceId": "meteorite-017",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-017"
+    },
+    {
+      "id": "open-gta6-map:meteorite-018",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 404.28125,
+        "y": 313.5
+      },
+      "sourceId": "meteorite-018",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-018"
+    },
+    {
+      "id": "open-gta6-map:meteorite-019",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 434.3125,
+        "y": 291.75
+      },
+      "sourceId": "meteorite-019",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-019"
+    },
+    {
+      "id": "open-gta6-map:meteorite-020",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "region": "Capri",
+      "coordinates": {
+        "x": 312.53125,
+        "y": 490.28125
+      },
+      "sourceId": "meteorite-020",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-020"
+    },
+    {
+      "id": "open-gta6-map:meteorite-021",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragments (Selkie Hole)",
+      "coordinates": {
+        "x": 370.8125,
+        "y": 428.78125
+      },
+      "sourceId": "meteorite-021",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-021"
+    },
+    {
+      "id": "open-gta6-map:meteorite-022",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "region": "Capri",
+      "coordinates": {
+        "x": 287.59375,
+        "y": 478.9375
+      },
+      "sourceId": "meteorite-022",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-022"
+    },
+    {
+      "id": "open-gta6-map:meteorite-023",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 287.875,
+        "y": 478.25
+      },
+      "sourceId": "meteorite-023",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-023"
+    },
+    {
+      "id": "open-gta6-map:meteorite-024",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (beached whale)",
+      "coordinates": {
+        "x": 286.09375,
+        "y": 465.5
+      },
+      "sourceId": "meteorite-024",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-024"
+    },
+    {
+      "id": "open-gta6-map:meteorite-025",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 282,
+        "y": 459.46875
+      },
+      "sourceId": "meteorite-025",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-025"
+    },
+    {
+      "id": "open-gta6-map:meteorite-026",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 268.375,
+        "y": 451.75
+      },
+      "sourceId": "meteorite-026",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-026"
+    },
+    {
+      "id": "open-gta6-map:meteorite-027",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 418.40625,
+        "y": 249.09375
+      },
+      "sourceId": "meteorite-027",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-027"
+    },
+    {
+      "id": "open-gta6-map:meteorite-028",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 384.4375,
+        "y": 448.46875
+      },
+      "sourceId": "meteorite-028",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-028"
+    },
+    {
+      "id": "open-gta6-map:meteorite-029",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 308.8125,
+        "y": 592.96875
+      },
+      "sourceId": "meteorite-029",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-029"
+    },
+    {
+      "id": "open-gta6-map:meteorite-030",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 285,
+        "y": 634.25
+      },
+      "sourceId": "meteorite-030",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-030"
+    },
+    {
+      "id": "open-gta6-map:meteorite-031",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 271.75,
+        "y": 686.40625
+      },
+      "sourceId": "meteorite-031",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-031"
+    },
+    {
+      "id": "open-gta6-map:meteorite-032",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 405.3125,
+        "y": 244.28125
+      },
+      "sourceId": "meteorite-032",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-032"
+    },
+    {
+      "id": "open-gta6-map:meteorite-033",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 404.3125,
+        "y": 252.09375
+      },
+      "sourceId": "meteorite-033",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-033"
+    },
+    {
+      "id": "open-gta6-map:meteorite-034",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 238.1875,
+        "y": 496.34375
+      },
+      "sourceId": "meteorite-034",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-034"
+    },
+    {
+      "id": "open-gta6-map:meteorite-035",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 347.53125,
+        "y": 257.75
+      },
+      "sourceId": "meteorite-035",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-035"
+    },
+    {
+      "id": "open-gta6-map:meteorite-036",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 351.5625,
+        "y": 277.8125
+      },
+      "sourceId": "meteorite-036",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-036"
+    },
+    {
+      "id": "open-gta6-map:meteorite-037",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 464.9375,
+        "y": 418.5625
+      },
+      "sourceId": "meteorite-037",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-037"
+    },
+    {
+      "id": "open-gta6-map:meteorite-038",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 267.1875,
+        "y": 680.75
+      },
+      "sourceId": "meteorite-038",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-038"
+    },
+    {
+      "id": "open-gta6-map:meteorite-039",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 226.625,
+        "y": 438.78125
+      },
+      "sourceId": "meteorite-039",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-039"
+    },
+    {
+      "id": "open-gta6-map:meteorite-040",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 423.125,
+        "y": 314.71875
+      },
+      "sourceId": "meteorite-040",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-040"
+    },
+    {
+      "id": "open-gta6-map:meteorite-041",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 479.96875,
+        "y": 249.84375
+      },
+      "sourceId": "meteorite-041",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-041"
+    },
+    {
+      "id": "open-gta6-map:meteorite-042",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 342.75,
+        "y": 265.53125
+      },
+      "sourceId": "meteorite-042",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-042"
+    },
+    {
+      "id": "open-gta6-map:meteorite-043",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 423.71875,
+        "y": 223.90625
+      },
+      "sourceId": "meteorite-043",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-043"
+    },
+    {
+      "id": "open-gta6-map:meteorite-044",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 224.25,
+        "y": 445.90625
+      },
+      "sourceId": "meteorite-044",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-044"
+    },
+    {
+      "id": "open-gta6-map:meteorite-045",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 326.78125,
+        "y": 272.875
+      },
+      "sourceId": "meteorite-045",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-045"
+    },
+    {
+      "id": "open-gta6-map:meteorite-046",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 365.71875,
+        "y": 261.875
+      },
+      "sourceId": "meteorite-046",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-046"
+    },
+    {
+      "id": "open-gta6-map:meteorite-047",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 299.71875,
+        "y": 330.125
+      },
+      "sourceId": "meteorite-047",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-047"
+    },
+    {
+      "id": "open-gta6-map:meteorite-048",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (office)",
+      "coordinates": {
+        "x": 522.21875,
+        "y": 374.46875
+      },
+      "sourceId": "meteorite-048",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-048"
+    },
+    {
+      "id": "open-gta6-map:meteorite-049",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 267.5,
+        "y": 503.8125
+      },
+      "sourceId": "meteorite-049",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-049"
+    },
+    {
+      "id": "open-gta6-map:meteorite-050",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 393.28125,
+        "y": 270.3125
+      },
+      "sourceId": "meteorite-050",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-050"
+    },
+    {
+      "id": "open-gta6-map:meteorite-051",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 253.09375,
+        "y": 338.3125
+      },
+      "sourceId": "meteorite-051",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-051"
+    },
+    {
+      "id": "open-gta6-map:meteorite-052",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 222.15625,
+        "y": 389.4375
+      },
+      "sourceId": "meteorite-052",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-052"
+    },
+    {
+      "id": "open-gta6-map:meteorite-053",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 240.5625,
+        "y": 409.53125
+      },
+      "sourceId": "meteorite-053",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-053"
+    },
+    {
+      "id": "open-gta6-map:meteorite-054",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 226.96875,
+        "y": 454.15625
+      },
+      "sourceId": "meteorite-054",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-054"
+    },
+    {
+      "id": "open-gta6-map:meteorite-055",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 361.78125,
+        "y": 272.6875
+      },
+      "sourceId": "meteorite-055",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-055"
+    },
+    {
+      "id": "open-gta6-map:meteorite-056",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 511.3125,
+        "y": 324.46875
+      },
+      "sourceId": "meteorite-056",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-056"
+    },
+    {
+      "id": "open-gta6-map:meteorite-057",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 536.65625,
+        "y": 316.21875
+      },
+      "sourceId": "meteorite-057",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-057"
+    },
+    {
+      "id": "open-gta6-map:meteorite-058",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 527.84375,
+        "y": 310.90625
+      },
+      "sourceId": "meteorite-058",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-058"
+    },
+    {
+      "id": "open-gta6-map:meteorite-059",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 276.875,
+        "y": 331.40625
+      },
+      "sourceId": "meteorite-059",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-059"
+    },
+    {
+      "id": "open-gta6-map:meteorite-060",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 403.84375,
+        "y": 309.5
+      },
+      "sourceId": "meteorite-060",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-060"
+    },
+    {
+      "id": "open-gta6-map:meteorite-061",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (jet dive site)",
+      "coordinates": {
+        "x": 406.875,
+        "y": 760.875
+      },
+      "sourceId": "meteorite-061",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-061"
+    },
+    {
+      "id": "open-gta6-map:meteorite-062",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 497,
+        "y": 307.59375
+      },
+      "sourceId": "meteorite-062",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-062"
+    },
+    {
+      "id": "open-gta6-map:meteorite-063",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 263.625,
+        "y": 497.125
+      },
+      "sourceId": "meteorite-063",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-063"
+    },
+    {
+      "id": "open-gta6-map:meteorite-064",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 269.53125,
+        "y": 507.21875
+      },
+      "sourceId": "meteorite-064",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-064"
+    },
+    {
+      "id": "open-gta6-map:meteorite-065",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 270.90625,
+        "y": 510.1875
+      },
+      "sourceId": "meteorite-065",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-065"
+    },
+    {
+      "id": "open-gta6-map:meteorite-066",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 431.625,
+        "y": 312.625
+      },
+      "sourceId": "meteorite-066",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-066"
+    },
+    {
+      "id": "open-gta6-map:meteorite-067",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 332.3125,
+        "y": 718.4375
+      },
+      "sourceId": "meteorite-067",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-067"
+    },
+    {
+      "id": "open-gta6-map:meteorite-068",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 417,
+        "y": 708.8125
+      },
+      "sourceId": "meteorite-068",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-068"
+    },
+    {
+      "id": "open-gta6-map:meteorite-069",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (pool)",
+      "coordinates": {
+        "x": 523.84375,
+        "y": 372.84375
+      },
+      "sourceId": "meteorite-069",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-069"
+    },
+    {
+      "id": "open-gta6-map:meteorite-070",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 420.84375,
+        "y": 304.25
+      },
+      "sourceId": "meteorite-070",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-070"
+    },
+    {
+      "id": "open-gta6-map:meteorite-071",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 368.0625,
+        "y": 329.625
+      },
+      "sourceId": "meteorite-071",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-071"
+    },
+    {
+      "id": "open-gta6-map:meteorite-072",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 361.59375,
+        "y": 308.96875
+      },
+      "sourceId": "meteorite-072",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-072"
+    },
+    {
+      "id": "open-gta6-map:meteorite-073",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 416.40625,
+        "y": 237.8125
+      },
+      "sourceId": "meteorite-073",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-073"
+    },
+    {
+      "id": "open-gta6-map:meteorite-074",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 246.53125,
+        "y": 357.6875
+      },
+      "sourceId": "meteorite-074",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-074"
+    },
+    {
+      "id": "open-gta6-map:meteorite-075",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 347.3125,
+        "y": 303.6875
+      },
+      "sourceId": "meteorite-075",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-075"
+    },
+    {
+      "id": "open-gta6-map:meteorite-076",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (underwater station)",
+      "coordinates": {
+        "x": 273.46875,
+        "y": 662.8125
+      },
+      "sourceId": "meteorite-076",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-076"
+    },
+    {
+      "id": "open-gta6-map:meteorite-077",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 378.78125,
+        "y": 313.75
+      },
+      "sourceId": "meteorite-077",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-077"
+    },
+    {
+      "id": "open-gta6-map:meteorite-078",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 491.5625,
+        "y": 297.09375
+      },
+      "sourceId": "meteorite-078",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-078"
+    },
+    {
+      "id": "open-gta6-map:meteorite-079",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment: Mount Kalaga #9",
+      "coordinates": {
+        "x": 423.21875,
+        "y": 317.75
+      },
+      "sourceId": "meteorite-079",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-079"
+    },
+    {
+      "id": "open-gta6-map:meteorite-080",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment: Lummox County #23",
+      "coordinates": {
+        "x": 479.4375,
+        "y": 270.6875
+      },
+      "sourceId": "meteorite-080",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-080"
+    },
+    {
+      "id": "open-gta6-map:meteorite-081",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment: Mount Kalaga #10",
+      "coordinates": {
+        "x": 418.15625,
+        "y": 298.875
+      },
+      "sourceId": "meteorite-081",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-081"
+    },
+    {
+      "id": "open-gta6-map:meteorite-082",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment: Mount Kalaga #11",
+      "coordinates": {
+        "x": 417.40625,
+        "y": 290.84375
+      },
+      "sourceId": "meteorite-082",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-082"
+    },
+    {
+      "id": "open-gta6-map:meteorite-083",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (Belpoint Strait 1)",
+      "coordinates": {
+        "x": 271.625,
+        "y": 535.75
+      },
+      "sourceId": "meteorite-083",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-083"
+    },
+    {
+      "id": "open-gta6-map:meteorite-084",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (Belpoint Strait 2)",
+      "coordinates": {
+        "x": 272.96875,
+        "y": 535.75
+      },
+      "sourceId": "meteorite-084",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-084"
+    },
+    {
+      "id": "open-gta6-map:meteorite-085",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (Belpoint Strait 3)",
+      "coordinates": {
+        "x": 273.21875,
+        "y": 535.1875
+      },
+      "sourceId": "meteorite-085",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-085"
+    },
+    {
+      "id": "open-gta6-map:meteorite-086",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment: Mariana County #12",
+      "coordinates": {
+        "x": 412.625,
+        "y": 698.21875
+      },
+      "sourceId": "meteorite-086",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-086"
+    },
+    {
+      "id": "open-gta6-map:meteorite-087",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment: Key Lento #4",
+      "coordinates": {
+        "x": 416.9375,
+        "y": 695
+      },
+      "sourceId": "meteorite-087",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-087"
+    },
+    {
+      "id": "open-gta6-map:meteorite-088",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment: Lummox County #24",
+      "coordinates": {
+        "x": 346.03125,
+        "y": 282.125
+      },
+      "sourceId": "meteorite-088",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-088"
+    },
+    {
+      "id": "open-gta6-map:meteorite-089",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment: near Goose Key",
+      "coordinates": {
+        "x": 248.34375,
+        "y": 730.84375
+      },
+      "sourceId": "meteorite-089",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-089"
+    },
+    {
+      "id": "open-gta6-map:meteorite-090",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (beach)",
+      "coordinates": {
+        "x": 235.4375,
+        "y": 417.21875
+      },
+      "sourceId": "meteorite-090",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-090"
+    },
+    {
+      "id": "open-gta6-map:meteorite-091",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (Underwater Facility 3)",
+      "coordinates": {
+        "x": 211,
+        "y": 409.75
+      },
+      "sourceId": "meteorite-091",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-091"
+    },
+    {
+      "id": "open-gta6-map:meteorite-092",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (Underwater Facility 1 safe)",
+      "coordinates": {
+        "x": 237,
+        "y": 721.875
+      },
+      "sourceId": "meteorite-092",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-092"
+    },
+    {
+      "id": "open-gta6-map:meteorite-093",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (Underwater Facility 5)",
+      "coordinates": {
+        "x": 463.75,
+        "y": 725.625
+      },
+      "sourceId": "meteorite-093",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-093"
+    },
+    {
+      "id": "open-gta6-map:meteorite-094",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (sunken sub)",
+      "coordinates": {
+        "x": 261.25,
+        "y": 659.25
+      },
+      "sourceId": "meteorite-094",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-094"
+    },
+    {
+      "id": "open-gta6-map:meteorite-095",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 379.40625,
+        "y": 267.78125
+      },
+      "sourceId": "meteorite-095",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-095"
+    },
+    {
+      "id": "open-gta6-map:meteorite-096",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (island)",
+      "coordinates": {
+        "x": 364.3125,
+        "y": 295.03125
+      },
+      "sourceId": "meteorite-096",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-096"
+    },
+    {
+      "id": "open-gta6-map:meteorite-097",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (deep underwater)",
+      "coordinates": {
+        "x": 409.1875,
+        "y": 225.125
+      },
+      "sourceId": "meteorite-097",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-097"
+    },
+    {
+      "id": "open-gta6-map:meteorite-098",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (underground cave pool)",
+      "coordinates": {
+        "x": 376.90625,
+        "y": 427.4375
+      },
+      "sourceId": "meteorite-098",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-098"
+    },
+    {
+      "id": "open-gta6-map:meteorite-099",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (Kraken)",
+      "coordinates": {
+        "x": 562.6875,
+        "y": 584.6875
+      },
+      "sourceId": "meteorite-099",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-099"
+    },
+    {
+      "id": "open-gta6-map:meteorite-100",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (Grayson bridge)",
+      "coordinates": {
+        "x": 331.25,
+        "y": 311.09375
+      },
+      "sourceId": "meteorite-100",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-100"
+    },
+    {
+      "id": "open-gta6-map:meteorite-101",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (crashed yacht)",
+      "coordinates": {
+        "x": 467.875,
+        "y": 686.90625
+      },
+      "sourceId": "meteorite-101",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-101"
+    },
+    {
+      "id": "open-gta6-map:meteorite-102",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (under the bridge)",
+      "coordinates": {
+        "x": 383,
+        "y": 253.15625
+      },
+      "sourceId": "meteorite-102",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-102"
+    },
+    {
+      "id": "open-gta6-map:meteorite-103",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (underwater cave)",
+      "coordinates": {
+        "x": 382.5,
+        "y": 426.25
+      },
+      "sourceId": "meteorite-103",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-103"
+    },
+    {
+      "id": "open-gta6-map:meteorite-104",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (Selkie Hole tunnel)",
+      "coordinates": {
+        "x": 378.09375,
+        "y": 424.0625
+      },
+      "sourceId": "meteorite-104",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-104"
+    },
+    {
+      "id": "open-gta6-map:meteorite-105",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragments (shipwreck, x5)",
+      "coordinates": {
+        "x": 270.25,
+        "y": 540.125
+      },
+      "sourceId": "meteorite-105",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-105"
+    },
+    {
+      "id": "open-gta6-map:meteorite-106",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (underwater)",
+      "coordinates": {
+        "x": 278.6875,
+        "y": 596.8125
+      },
+      "sourceId": "meteorite-106",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-106"
+    },
+    {
+      "id": "open-gta6-map:meteorite-107",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (cliff rock)",
+      "coordinates": {
+        "x": 431.75,
+        "y": 293.125
+      },
+      "sourceId": "meteorite-107",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-107"
+    },
+    {
+      "id": "open-gta6-map:meteorite-108",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (tree)",
+      "coordinates": {
+        "x": 519.65625,
+        "y": 336.84375
+      },
+      "sourceId": "meteorite-108",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-108"
+    },
+    {
+      "id": "open-gta6-map:meteorite-109",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragments (lake)",
+      "coordinates": {
+        "x": 436.28125,
+        "y": 289
+      },
+      "sourceId": "meteorite-109",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-109"
+    },
+    {
+      "id": "open-gta6-map:meteorite-110",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (jagged rocks)",
+      "coordinates": {
+        "x": 376.90625,
+        "y": 250.09375
+      },
+      "sourceId": "meteorite-110",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-110"
+    },
+    {
+      "id": "open-gta6-map:meteorite-111",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragments (pond, x2)",
+      "coordinates": {
+        "x": 412.28125,
+        "y": 320.65625
+      },
+      "sourceId": "meteorite-111",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-111"
+    },
+    {
+      "id": "open-gta6-map:meteorite-112",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (helicopter wreck)",
+      "coordinates": {
+        "x": 467.625,
+        "y": 698.34375
+      },
+      "sourceId": "meteorite-112",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-112"
+    },
+    {
+      "id": "open-gta6-map:meteorite-113",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (sunken cargo ship)",
+      "coordinates": {
+        "x": 473.5625,
+        "y": 701.34375
+      },
+      "sourceId": "meteorite-113",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-113"
+    },
+    {
+      "id": "open-gta6-map:meteorite-114",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (near Underwater Facility 3)",
+      "coordinates": {
+        "x": 209.4375,
+        "y": 404.625
+      },
+      "sourceId": "meteorite-114",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-114"
+    },
+    {
+      "id": "open-gta6-map:meteorite-115",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (shore, below the cliff)",
+      "coordinates": {
+        "x": 450.25,
+        "y": 251.4375
+      },
+      "sourceId": "meteorite-115",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-115"
+    },
+    {
+      "id": "open-gta6-map:meteorite-116",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (Underwater Facility 2)",
+      "coordinates": {
+        "x": 540.1875,
+        "y": 338
+      },
+      "sourceId": "meteorite-116",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-116"
+    },
+    {
+      "id": "open-gta6-map:meteorite-117",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (beneath the submarine)",
+      "coordinates": {
+        "x": 465.21875,
+        "y": 732.5
+      },
+      "sourceId": "meteorite-117",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-117"
+    },
+    {
+      "id": "open-gta6-map:meteorite-118",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 286.6875,
+        "y": 330.21875
+      },
+      "sourceId": "meteorite-118",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-118"
+    },
+    {
+      "id": "open-gta6-map:meteorite-119",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (behind the waterfall)",
+      "coordinates": {
+        "x": 422.40625,
+        "y": 322.0625
+      },
+      "sourceId": "meteorite-119",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-119"
+    },
+    {
+      "id": "open-gta6-map:meteorite-120",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (plane crash)",
+      "coordinates": {
+        "x": 485.4375,
+        "y": 720.6875
+      },
+      "sourceId": "meteorite-120",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-120"
+    },
+    {
+      "id": "open-gta6-map:meteorite-121",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (dead tree)",
+      "coordinates": {
+        "x": 446.25,
+        "y": 259.46875
+      },
+      "sourceId": "meteorite-121",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-121"
+    },
+    {
+      "id": "open-gta6-map:meteorite-122",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (Underwater Facility, north leg)",
+      "coordinates": {
+        "x": 236.875,
+        "y": 721.59375
+      },
+      "sourceId": "meteorite-122",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-122"
+    },
+    {
+      "id": "open-gta6-map:meteorite-123",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (lake, follow the yellow cable)",
+      "coordinates": {
+        "x": 368.625,
+        "y": 427.71875
+      },
+      "sourceId": "meteorite-123",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-123"
+    },
+    {
+      "id": "open-gta6-map:meteorite-124",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (by the puddle)",
+      "coordinates": {
+        "x": 373.125,
+        "y": 317.9375
+      },
+      "sourceId": "meteorite-124",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-124"
+    },
+    {
+      "id": "open-gta6-map:meteorite-125",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (use the metal detector)",
+      "coordinates": {
+        "x": 274.75,
+        "y": 528.90625
+      },
+      "sourceId": "meteorite-125",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-125"
+    },
+    {
+      "id": "open-gta6-map:meteorite-126",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 478.625,
+        "y": 265.625
+      },
+      "sourceId": "meteorite-126",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-126"
+    },
+    {
+      "id": "open-gta6-map:meteorite-127",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragments (water mill, 2)",
+      "coordinates": {
+        "x": 436,
+        "y": 310.3125
+      },
+      "sourceId": "meteorite-127",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-127"
+    },
+    {
+      "id": "open-gta6-map:meteorite-128",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (corner of the water)",
+      "coordinates": {
+        "x": 307.28125,
+        "y": 305.28125
+      },
+      "sourceId": "meteorite-128",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-128"
+    },
+    {
+      "id": "open-gta6-map:meteorite-129",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (Frampton Islands)",
+      "coordinates": {
+        "x": 448.34375,
+        "y": 253.375
+      },
+      "sourceId": "meteorite-129",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-129"
+    },
+    {
+      "id": "open-gta6-map:meteorite-130",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (uprooted tree)",
+      "coordinates": {
+        "x": 462.875,
+        "y": 268.75
+      },
+      "sourceId": "meteorite-130",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-130"
+    },
+    {
+      "id": "open-gta6-map:meteorite-131",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (underwater cave)",
+      "coordinates": {
+        "x": 372.5,
+        "y": 424.71875
+      },
+      "sourceId": "meteorite-131",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-131"
+    },
+    {
+      "id": "open-gta6-map:meteorite-132",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (sunken plane tail)",
+      "coordinates": {
+        "x": 477.90625,
+        "y": 682.96875
+      },
+      "sourceId": "meteorite-132",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-132"
+    },
+    {
+      "id": "open-gta6-map:meteorite-133",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (wrecked sailing ship)",
+      "coordinates": {
+        "x": 480.65625,
+        "y": 691.375
+      },
+      "sourceId": "meteorite-133",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-133"
+    },
+    {
+      "id": "open-gta6-map:meteorite-135",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (under the deck)",
+      "coordinates": {
+        "x": 335.40625,
+        "y": 507.34375
+      },
+      "sourceId": "meteorite-135",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-135"
+    },
+    {
+      "id": "open-gta6-map:meteorite-136",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (under the fishing vessel)",
+      "coordinates": {
+        "x": 435.90625,
+        "y": 732.125
+      },
+      "sourceId": "meteorite-136",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-136"
+    },
+    {
+      "id": "open-gta6-map:meteorite-137",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite",
+      "coordinates": {
+        "x": 388.4375,
+        "y": 752.46875
+      },
+      "sourceId": "meteorite-137",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-137"
+    },
+    {
+      "id": "open-gta6-map:meteorite-138",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite",
+      "coordinates": {
+        "x": 384.875,
+        "y": 751.46875
+      },
+      "sourceId": "meteorite-138",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-138"
+    },
+    {
+      "id": "open-gta6-map:meteorite-139",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (underwater, by the Kraken sculpture)",
+      "coordinates": {
+        "x": 587.3125,
+        "y": 566.5
+      },
+      "sourceId": "meteorite-139",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-139"
+    },
+    {
+      "id": "open-gta6-map:meteorite-140",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite near Underwater found",
+      "coordinates": {
+        "x": 332.6875,
+        "y": 605.03125
+      },
+      "sourceId": "meteorite-140",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-140"
+    },
+    {
+      "id": "open-gta6-map:meteorite-141",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meterorite",
+      "coordinates": {
+        "x": 493.84375,
+        "y": 682.53125
+      },
+      "sourceId": "meteorite-141",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-141"
+    },
+    {
+      "id": "open-gta6-map:meteorite-142",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "METEORITE FRAGMENT",
+      "coordinates": {
+        "x": 535.96875,
+        "y": 338.625
+      },
+      "sourceId": "meteorite-142",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-142"
+    },
+    {
+      "id": "open-gta6-map:meteorite-143",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (dinosaur skeleton)",
+      "coordinates": {
+        "x": 269.5625,
+        "y": 528.0625
+      },
+      "sourceId": "meteorite-143",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-143"
+    },
+    {
+      "id": "open-gta6-map:meteorite-144",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite",
+      "coordinates": {
+        "x": 360.9375,
+        "y": 282.53125
+      },
+      "sourceId": "meteorite-144",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-144"
+    },
+    {
+      "id": "open-gta6-map:meteorite-145",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (next to a skeleton)",
+      "coordinates": {
+        "x": 328.53125,
+        "y": 629.59375
+      },
+      "sourceId": "meteorite-145",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-145"
+    },
+    {
+      "id": "open-gta6-map:meteorite-146",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (under the shipwreck)",
+      "coordinates": {
+        "x": 486.375,
+        "y": 711
+      },
+      "sourceId": "meteorite-146",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-146"
+    },
+    {
+      "id": "open-gta6-map:meteorite-147",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (Selkie Hole)",
+      "coordinates": {
+        "x": 380.5625,
+        "y": 427.96875
+      },
+      "sourceId": "meteorite-147",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-147"
+    },
+    {
+      "id": "open-gta6-map:meteorite-148",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (sunken fishing boat)",
+      "coordinates": {
+        "x": 482.9375,
+        "y": 707.8125
+      },
+      "sourceId": "meteorite-148",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-148"
+    },
+    {
+      "id": "open-gta6-map:meteorite-149",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (east of the Leonida Bay carcass)",
+      "coordinates": {
+        "x": 328.59375,
+        "y": 629.40625
+      },
+      "sourceId": "meteorite-149",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-149"
+    },
+    {
+      "id": "open-gta6-map:meteorite-150",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (in a hole)",
+      "coordinates": {
+        "x": 371.875,
+        "y": 262.75
+      },
+      "sourceId": "meteorite-150",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-150"
+    },
+    {
+      "id": "open-gta6-map:meteorite-151",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (riverbank)",
+      "coordinates": {
+        "x": 434.5,
+        "y": 279.75
+      },
+      "sourceId": "meteorite-151",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-151"
+    },
+    {
+      "id": "open-gta6-map:meteorite-152",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (underwater)",
+      "coordinates": {
+        "x": 331.25,
+        "y": 284.96875
+      },
+      "sourceId": "meteorite-152",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-152"
+    },
+    {
+      "id": "open-gta6-map:meteorite-153",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (Draper Island shore)",
+      "coordinates": {
+        "x": 252.59375,
+        "y": 352.59375
+      },
+      "sourceId": "meteorite-153",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-153"
+    },
+    {
+      "id": "open-gta6-map:meteorite-154",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (south-east of Facility 5)",
+      "coordinates": {
+        "x": 468.59375,
+        "y": 725.1875
+      },
+      "sourceId": "meteorite-154",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-154"
+    },
+    {
+      "id": "open-gta6-map:meteorite-155",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (roof)",
+      "coordinates": {
+        "x": 521.75,
+        "y": 372.71875
+      },
+      "sourceId": "meteorite-155",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-155"
+    },
+    {
+      "id": "open-gta6-map:meteorite-156",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (near the truck crash)",
+      "coordinates": {
+        "x": 360.75,
+        "y": 311.34375
+      },
+      "sourceId": "meteorite-156",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-156"
+    },
+    {
+      "id": "open-gta6-map:meteorite-157",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (underwater, Lummox County)",
+      "coordinates": {
+        "x": 357.71875,
+        "y": 246.8125
+      },
+      "sourceId": "meteorite-157",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-157"
+    },
+    {
+      "id": "open-gta6-map:meteorite-158",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment (Mount Kalaga)",
+      "coordinates": {
+        "x": 428.96875,
+        "y": 306.40625
+      },
+      "sourceId": "meteorite-158",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-158"
+    },
+    {
+      "id": "open-gta6-map:meteorite-159",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 481.75,
+        "y": 274.59375
+      },
+      "sourceId": "meteorite-159",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-159"
+    },
+    {
+      "id": "open-gta6-map:meteorite-161",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 386.4375,
+        "y": 325.5
+      },
+      "sourceId": "meteorite-161",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-161"
+    },
+    {
+      "id": "open-gta6-map:meteorite-162",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 425.65625,
+        "y": 307.8125
+      },
+      "sourceId": "meteorite-162",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-162"
+    },
+    {
+      "id": "open-gta6-map:meteorite-163",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 425.8125,
+        "y": 292.09375
+      },
+      "sourceId": "meteorite-163",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-163"
+    },
+    {
+      "id": "open-gta6-map:meteorite-164",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 509.875,
+        "y": 327.75
+      },
+      "sourceId": "meteorite-164",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-164"
+    },
+    {
+      "id": "open-gta6-map:meteorite-165",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 466.84375,
+        "y": 726.78125
+      },
+      "sourceId": "meteorite-165",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-165"
+    },
+    {
+      "id": "open-gta6-map:meteorite-166",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 396.6875,
+        "y": 307.125
+      },
+      "sourceId": "meteorite-166",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-166"
+    },
+    {
+      "id": "open-gta6-map:meteorite-167",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 444.6875,
+        "y": 295.71875
+      },
+      "sourceId": "meteorite-167",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-167"
+    },
+    {
+      "id": "open-gta6-map:meteorite-168",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 361.9375,
+        "y": 306.4375
+      },
+      "sourceId": "meteorite-168",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-168"
+    },
+    {
+      "id": "open-gta6-map:meteorite-169",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 362.53125,
+        "y": 307.75
+      },
+      "sourceId": "meteorite-169",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-169"
+    },
+    {
+      "id": "open-gta6-map:meteorite-170",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 412.25,
+        "y": 321.03125
+      },
+      "sourceId": "meteorite-170",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-170"
+    },
+    {
+      "id": "open-gta6-map:meteorite-171",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 372.59375,
+        "y": 271.0625
+      },
+      "sourceId": "meteorite-171",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-171"
+    },
+    {
+      "id": "open-gta6-map:meteorite-172",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 471.65625,
+        "y": 705.09375
+      },
+      "sourceId": "meteorite-172",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-172"
+    },
+    {
+      "id": "open-gta6-map:meteorite-173",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 487.78125,
+        "y": 717.96875
+      },
+      "sourceId": "meteorite-173",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-173"
+    },
+    {
+      "id": "open-gta6-map:meteorite-174",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 352.4375,
+        "y": 747.78125
+      },
+      "sourceId": "meteorite-174",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-174"
+    },
+    {
+      "id": "open-gta6-map:meteorite-176",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 349.6875,
+        "y": 748.625
+      },
+      "sourceId": "meteorite-176",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-176"
+    },
+    {
+      "id": "open-gta6-map:meteorite-177",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 274.6875,
+        "y": 532.15625
+      },
+      "sourceId": "meteorite-177",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-177"
+    },
+    {
+      "id": "open-gta6-map:meteorite-178",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 276.21875,
+        "y": 528.09375
+      },
+      "sourceId": "meteorite-178",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-178"
+    },
+    {
+      "id": "open-gta6-map:meteorite-179",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 296.84375,
+        "y": 608.4375
+      },
+      "sourceId": "meteorite-179",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-179"
+    },
+    {
+      "id": "open-gta6-map:meteorite-180",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 274.15625,
+        "y": 569.65625
+      },
+      "sourceId": "meteorite-180",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-180"
+    },
+    {
+      "id": "open-gta6-map:meteorite-181",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 275.375,
+        "y": 573.4375
+      },
+      "sourceId": "meteorite-181",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-181"
+    },
+    {
+      "id": "open-gta6-map:meteorite-182",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 294.15625,
+        "y": 599.5
+      },
+      "sourceId": "meteorite-182",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-182"
+    },
+    {
+      "id": "open-gta6-map:meteorite-183",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 296.59375,
+        "y": 601.40625
+      },
+      "sourceId": "meteorite-183",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-183"
+    },
+    {
+      "id": "open-gta6-map:meteorite-184",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 245.78125,
+        "y": 464.90625
+      },
+      "sourceId": "meteorite-184",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-184"
+    },
+    {
+      "id": "open-gta6-map:meteorite-185",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 244.8125,
+        "y": 468.78125
+      },
+      "sourceId": "meteorite-185",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-185"
+    },
+    {
+      "id": "open-gta6-map:meteorite-186",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 238.71875,
+        "y": 463.28125
+      },
+      "sourceId": "meteorite-186",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-186"
+    },
+    {
+      "id": "open-gta6-map:meteorite-187",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 270.6875,
+        "y": 465.9375
+      },
+      "sourceId": "meteorite-187",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-187"
+    },
+    {
+      "id": "open-gta6-map:meteorite-188",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 268.25,
+        "y": 466.59375
+      },
+      "sourceId": "meteorite-188",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-188"
+    },
+    {
+      "id": "open-gta6-map:meteorite-189",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 267.71875,
+        "y": 468.09375
+      },
+      "sourceId": "meteorite-189",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-189"
+    },
+    {
+      "id": "open-gta6-map:meteorite-190",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 265.5625,
+        "y": 500.6875
+      },
+      "sourceId": "meteorite-190",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-190"
+    },
+    {
+      "id": "open-gta6-map:meteorite-191",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 249.25,
+        "y": 413.65625
+      },
+      "sourceId": "meteorite-191",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-191"
+    },
+    {
+      "id": "open-gta6-map:meteorite-192",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 256.8125,
+        "y": 413.3125
+      },
+      "sourceId": "meteorite-192",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-192"
+    },
+    {
+      "id": "open-gta6-map:meteorite-193",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 267.3125,
+        "y": 428.78125
+      },
+      "sourceId": "meteorite-193",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-193"
+    },
+    {
+      "id": "open-gta6-map:meteorite-194",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 267.0625,
+        "y": 426.28125
+      },
+      "sourceId": "meteorite-194",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-194"
+    },
+    {
+      "id": "open-gta6-map:meteorite-195",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 271.8125,
+        "y": 432.28125
+      },
+      "sourceId": "meteorite-195",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-195"
+    },
+    {
+      "id": "open-gta6-map:meteorite-196",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 293.59375,
+        "y": 673.09375
+      },
+      "sourceId": "meteorite-196",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-196"
+    },
+    {
+      "id": "open-gta6-map:meteorite-197",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 292.75,
+        "y": 675.75
+      },
+      "sourceId": "meteorite-197",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-197"
+    },
+    {
+      "id": "open-gta6-map:meteorite-198",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 291.4375,
+        "y": 675.75
+      },
+      "sourceId": "meteorite-198",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-198"
+    },
+    {
+      "id": "open-gta6-map:meteorite-199",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 324.09375,
+        "y": 740.5
+      },
+      "sourceId": "meteorite-199",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-199"
+    },
+    {
+      "id": "open-gta6-map:meteorite-200",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 324.15625,
+        "y": 738.8125
+      },
+      "sourceId": "meteorite-200",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-200"
+    },
+    {
+      "id": "open-gta6-map:meteorite-201",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 328.84375,
+        "y": 742.375
+      },
+      "sourceId": "meteorite-201",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-201"
+    },
+    {
+      "id": "open-gta6-map:meteorite-202",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 359.125,
+        "y": 686.84375
+      },
+      "sourceId": "meteorite-202",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-202"
+    },
+    {
+      "id": "open-gta6-map:meteorite-203",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 360.9375,
+        "y": 689.625
+      },
+      "sourceId": "meteorite-203",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-203"
+    },
+    {
+      "id": "open-gta6-map:meteorite-204",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 593.09375,
+        "y": 477.34375
+      },
+      "sourceId": "meteorite-204",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-204"
+    },
+    {
+      "id": "open-gta6-map:meteorite-205",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 595.53125,
+        "y": 480
+      },
+      "sourceId": "meteorite-205",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-205"
+    },
+    {
+      "id": "open-gta6-map:meteorite-206",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 594.15625,
+        "y": 478.125
+      },
+      "sourceId": "meteorite-206",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-206"
+    },
+    {
+      "id": "open-gta6-map:meteorite-207",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 594.34375,
+        "y": 476.5
+      },
+      "sourceId": "meteorite-207",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-207"
+    },
+    {
+      "id": "open-gta6-map:meteorite-208",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 575.78125,
+        "y": 418.5625
+      },
+      "sourceId": "meteorite-208",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-208"
+    },
+    {
+      "id": "open-gta6-map:meteorite-209",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 576.53125,
+        "y": 422.25
+      },
+      "sourceId": "meteorite-209",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-209"
+    },
+    {
+      "id": "open-gta6-map:meteorite-210",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 574.65625,
+        "y": 422.46875
+      },
+      "sourceId": "meteorite-210",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-210"
+    },
+    {
+      "id": "open-gta6-map:meteorite-211",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 574.375,
+        "y": 423.6875
+      },
+      "sourceId": "meteorite-211",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-211"
+    },
+    {
+      "id": "open-gta6-map:meteorite-212",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 558.78125,
+        "y": 409.71875
+      },
+      "sourceId": "meteorite-212",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-212"
+    },
+    {
+      "id": "open-gta6-map:meteorite-213",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 555.375,
+        "y": 406.46875
+      },
+      "sourceId": "meteorite-213",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-213"
+    },
+    {
+      "id": "open-gta6-map:meteorite-214",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 561.28125,
+        "y": 410.09375
+      },
+      "sourceId": "meteorite-214",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-214"
+    },
+    {
+      "id": "open-gta6-map:meteorite-215",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 310.84375,
+        "y": 621.59375
+      },
+      "sourceId": "meteorite-215",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-215"
+    },
+    {
+      "id": "open-gta6-map:meteorite-216",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 303.375,
+        "y": 615.3125
+      },
+      "sourceId": "meteorite-216",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-216"
+    },
+    {
+      "id": "open-gta6-map:meteorite-217",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 260.53125,
+        "y": 393.84375
+      },
+      "sourceId": "meteorite-217",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-217"
+    },
+    {
+      "id": "open-gta6-map:meteorite-218",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 262.125,
+        "y": 393.84375
+      },
+      "sourceId": "meteorite-218",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-218"
+    },
+    {
+      "id": "open-gta6-map:meteorite-219",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 264.4375,
+        "y": 393.78125
+      },
+      "sourceId": "meteorite-219",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-219"
+    },
+    {
+      "id": "open-gta6-map:meteorite-220",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 233,
+        "y": 429.03125
+      },
+      "sourceId": "meteorite-220",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-220"
+    },
+    {
+      "id": "open-gta6-map:meteorite-221",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 236.28125,
+        "y": 427.28125
+      },
+      "sourceId": "meteorite-221",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-221"
+    },
+    {
+      "id": "open-gta6-map:meteorite-222",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 233.40625,
+        "y": 432.375
+      },
+      "sourceId": "meteorite-222",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-222"
+    },
+    {
+      "id": "open-gta6-map:meteorite-223",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 340.875,
+        "y": 282.6875
+      },
+      "sourceId": "meteorite-223",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-223"
+    },
+    {
+      "id": "open-gta6-map:meteorite-224",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 338.46875,
+        "y": 283.875
+      },
+      "sourceId": "meteorite-224",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-224"
+    },
+    {
+      "id": "open-gta6-map:meteorite-225",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 369.59375,
+        "y": 252.71875
+      },
+      "sourceId": "meteorite-225",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-225"
+    },
+    {
+      "id": "open-gta6-map:meteorite-226",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 369.6875,
+        "y": 249.71875
+      },
+      "sourceId": "meteorite-226",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-226"
+    },
+    {
+      "id": "open-gta6-map:meteorite-227",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 373.84375,
+        "y": 238.90625
+      },
+      "sourceId": "meteorite-227",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-227"
+    },
+    {
+      "id": "open-gta6-map:meteorite-228",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 374.71875,
+        "y": 233.625
+      },
+      "sourceId": "meteorite-228",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-228"
+    },
+    {
+      "id": "open-gta6-map:meteorite-229",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 439.25,
+        "y": 235.03125
+      },
+      "sourceId": "meteorite-229",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-229"
+    },
+    {
+      "id": "open-gta6-map:meteorite-230",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 444.8125,
+        "y": 231.78125
+      },
+      "sourceId": "meteorite-230",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-230"
+    },
+    {
+      "id": "open-gta6-map:meteorite-231",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 449.6875,
+        "y": 240.59375
+      },
+      "sourceId": "meteorite-231",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-231"
+    },
+    {
+      "id": "open-gta6-map:meteorite-232",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 367.3125,
+        "y": 752.40625
+      },
+      "sourceId": "meteorite-232",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-232"
+    },
+    {
+      "id": "open-gta6-map:meteorite-233",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 363.8125,
+        "y": 751.59375
+      },
+      "sourceId": "meteorite-233",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-233"
+    },
+    {
+      "id": "open-gta6-map:meteorite-234",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 369.0625,
+        "y": 754.15625
+      },
+      "sourceId": "meteorite-234",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-234"
+    },
+    {
+      "id": "open-gta6-map:meteorite-235",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 275.03125,
+        "y": 551.4375
+      },
+      "sourceId": "meteorite-235",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-235"
+    },
+    {
+      "id": "open-gta6-map:meteorite-236",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 272.8125,
+        "y": 553.0625
+      },
+      "sourceId": "meteorite-236",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-236"
+    },
+    {
+      "id": "open-gta6-map:meteorite-237",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 271.78125,
+        "y": 549.21875
+      },
+      "sourceId": "meteorite-237",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-237"
+    },
+    {
+      "id": "open-gta6-map:meteorite-238",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 286,
+        "y": 485.65625
+      },
+      "sourceId": "meteorite-238",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-238"
+    },
+    {
+      "id": "open-gta6-map:meteorite-239",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 285.5625,
+        "y": 483.9375
+      },
+      "sourceId": "meteorite-239",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-239"
+    },
+    {
+      "id": "open-gta6-map:meteorite-240",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 283.1875,
+        "y": 482.0625
+      },
+      "sourceId": "meteorite-240",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-240"
+    },
+    {
+      "id": "open-gta6-map:meteorite-241",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 238.65625,
+        "y": 459.84375
+      },
+      "sourceId": "meteorite-241",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-241"
+    },
+    {
+      "id": "open-gta6-map:meteorite-242",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 239.125,
+        "y": 458.9375
+      },
+      "sourceId": "meteorite-242",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-242"
+    },
+    {
+      "id": "open-gta6-map:meteorite-243",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 252.59375,
+        "y": 483.25
+      },
+      "sourceId": "meteorite-243",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-243"
+    },
+    {
+      "id": "open-gta6-map:meteorite-244",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 255.78125,
+        "y": 483.4375
+      },
+      "sourceId": "meteorite-244",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-244"
+    },
+    {
+      "id": "open-gta6-map:meteorite-245",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 257.125,
+        "y": 482.84375
+      },
+      "sourceId": "meteorite-245",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-245"
+    },
+    {
+      "id": "open-gta6-map:meteorite-246",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 591.0625,
+        "y": 554.9375
+      },
+      "sourceId": "meteorite-246",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-246"
+    },
+    {
+      "id": "open-gta6-map:meteorite-247",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 496.21875,
+        "y": 666.40625
+      },
+      "sourceId": "meteorite-247",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-247"
+    },
+    {
+      "id": "open-gta6-map:meteorite-248",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 498.03125,
+        "y": 667.34375
+      },
+      "sourceId": "meteorite-248",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-248"
+    },
+    {
+      "id": "open-gta6-map:meteorite-249",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 497.1875,
+        "y": 669.96875
+      },
+      "sourceId": "meteorite-249",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-249"
+    },
+    {
+      "id": "open-gta6-map:meteorite-250",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 261.65625,
+        "y": 452.96875
+      },
+      "sourceId": "meteorite-250",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-250"
+    },
+    {
+      "id": "open-gta6-map:meteorite-251",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 261.46875,
+        "y": 455.21875
+      },
+      "sourceId": "meteorite-251",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-251"
+    },
+    {
+      "id": "open-gta6-map:meteorite-252",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 276.03125,
+        "y": 661.4375
+      },
+      "sourceId": "meteorite-252",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-252"
+    },
+    {
+      "id": "open-gta6-map:meteorite-253",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 279.28125,
+        "y": 660.21875
+      },
+      "sourceId": "meteorite-253",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-253"
+    },
+    {
+      "id": "open-gta6-map:meteorite-254",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 282.90625,
+        "y": 658.75
+      },
+      "sourceId": "meteorite-254",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-254"
+    },
+    {
+      "id": "open-gta6-map:meteorite-255",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 472.1875,
+        "y": 720.53125
+      },
+      "sourceId": "meteorite-255",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-255"
+    },
+    {
+      "id": "open-gta6-map:meteorite-256",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 469.71875,
+        "y": 723.1875
+      },
+      "sourceId": "meteorite-256",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-256"
+    },
+    {
+      "id": "open-gta6-map:meteorite-257",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 464.84375,
+        "y": 720.65625
+      },
+      "sourceId": "meteorite-257",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-257"
+    },
+    {
+      "id": "open-gta6-map:meteorite-258",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 590.34375,
+        "y": 510.4375
+      },
+      "sourceId": "meteorite-258",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-258"
+    },
+    {
+      "id": "open-gta6-map:meteorite-259",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 591.15625,
+        "y": 514.8125
+      },
+      "sourceId": "meteorite-259",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-259"
+    },
+    {
+      "id": "open-gta6-map:meteorite-260",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 252.53125,
+        "y": 395.9375
+      },
+      "sourceId": "meteorite-260",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-260"
+    },
+    {
+      "id": "open-gta6-map:meteorite-261",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 253.5625,
+        "y": 391.1875
+      },
+      "sourceId": "meteorite-261",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-261"
+    },
+    {
+      "id": "open-gta6-map:meteorite-262",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 253.0625,
+        "y": 398.03125
+      },
+      "sourceId": "meteorite-262",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-262"
+    },
+    {
+      "id": "open-gta6-map:meteorite-263",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 249.375,
+        "y": 386.65625
+      },
+      "sourceId": "meteorite-263",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-263"
+    },
+    {
+      "id": "open-gta6-map:meteorite-264",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 238.71875,
+        "y": 440.9375
+      },
+      "sourceId": "meteorite-264",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-264"
+    },
+    {
+      "id": "open-gta6-map:meteorite-265",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 236.75,
+        "y": 442.625
+      },
+      "sourceId": "meteorite-265",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-265"
+    },
+    {
+      "id": "open-gta6-map:meteorite-266",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 233.03125,
+        "y": 442.0625
+      },
+      "sourceId": "meteorite-266",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-266"
+    },
+    {
+      "id": "open-gta6-map:meteorite-267",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 234.1875,
+        "y": 440.625
+      },
+      "sourceId": "meteorite-267",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-267"
+    },
+    {
+      "id": "open-gta6-map:meteorite-268",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 491,
+        "y": 289.6875
+      },
+      "sourceId": "meteorite-268",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-268"
+    },
+    {
+      "id": "open-gta6-map:meteorite-269",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 490.90625,
+        "y": 271.71875
+      },
+      "sourceId": "meteorite-269",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-269"
+    },
+    {
+      "id": "open-gta6-map:meteorite-270",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 355.3125,
+        "y": 254
+      },
+      "sourceId": "meteorite-270",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-270"
+    },
+    {
+      "id": "open-gta6-map:meteorite-271",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 365.59375,
+        "y": 239.96875
+      },
+      "sourceId": "meteorite-271",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-271"
+    },
+    {
+      "id": "open-gta6-map:meteorite-272",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 282.375,
+        "y": 321.5
+      },
+      "sourceId": "meteorite-272",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-272"
+    },
+    {
+      "id": "open-gta6-map:meteorite-273",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 288.25,
+        "y": 311.71875
+      },
+      "sourceId": "meteorite-273",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-273"
+    },
+    {
+      "id": "open-gta6-map:meteorite-274",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 345.40625,
+        "y": 749.6875
+      },
+      "sourceId": "meteorite-274",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-274"
+    },
+    {
+      "id": "open-gta6-map:meteorite-275",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 277.5,
+        "y": 590.34375
+      },
+      "sourceId": "meteorite-275",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-275"
+    },
+    {
+      "id": "open-gta6-map:meteorite-276",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 566.9375,
+        "y": 584.4375
+      },
+      "sourceId": "meteorite-276",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-276"
+    },
+    {
+      "id": "open-gta6-map:meteorite-277",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 246.8125,
+        "y": 380.34375
+      },
+      "sourceId": "meteorite-277",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-277"
+    },
+    {
+      "id": "open-gta6-map:meteorite-278",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 247.625,
+        "y": 382.75
+      },
+      "sourceId": "meteorite-278",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-278"
+    },
+    {
+      "id": "open-gta6-map:meteorite-279",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 242.0625,
+        "y": 720.09375
+      },
+      "sourceId": "meteorite-279",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-279"
+    },
+    {
+      "id": "open-gta6-map:meteorite-280",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 539.34375,
+        "y": 347.0625
+      },
+      "sourceId": "meteorite-280",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-280"
+    },
+    {
+      "id": "open-gta6-map:meteorite-281",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 210.84375,
+        "y": 406.59375
+      },
+      "sourceId": "meteorite-281",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-281"
+    },
+    {
+      "id": "open-gta6-map:meteorite-282",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 274.5625,
+        "y": 659.6875
+      },
+      "sourceId": "meteorite-282",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-282"
+    },
+    {
+      "id": "open-gta6-map:meteorite-283",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 369.53125,
+        "y": 689.1875
+      },
+      "sourceId": "meteorite-283",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-283"
+    },
+    {
+      "id": "open-gta6-map:meteorite-284",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 365.78125,
+        "y": 695.625
+      },
+      "sourceId": "meteorite-284",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-284"
+    },
+    {
+      "id": "open-gta6-map:meteorite-285",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 370.25,
+        "y": 704
+      },
+      "sourceId": "meteorite-285",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-285"
+    },
+    {
+      "id": "open-gta6-map:meteorite-286",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 559.59375,
+        "y": 413.03125
+      },
+      "sourceId": "meteorite-286",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-286"
+    },
+    {
+      "id": "open-gta6-map:meteorite-287",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 561.75,
+        "y": 413.34375
+      },
+      "sourceId": "meteorite-287",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-287"
+    },
+    {
+      "id": "open-gta6-map:meteorite-288",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 307.6875,
+        "y": 610.90625
+      },
+      "sourceId": "meteorite-288",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-288"
+    },
+    {
+      "id": "open-gta6-map:meteorite-289",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 250.875,
+        "y": 404.53125
+      },
+      "sourceId": "meteorite-289",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-289"
+    },
+    {
+      "id": "open-gta6-map:meteorite-290",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 249.78125,
+        "y": 400.3125
+      },
+      "sourceId": "meteorite-290",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-290"
+    },
+    {
+      "id": "open-gta6-map:meteorite-291",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 411.65625,
+        "y": 227.96875
+      },
+      "sourceId": "meteorite-291",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-291"
+    },
+    {
+      "id": "open-gta6-map:meteorite-292",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 316.5,
+        "y": 300.71875
+      },
+      "sourceId": "meteorite-292",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-292"
+    },
+    {
+      "id": "open-gta6-map:meteorite-293",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 322.59375,
+        "y": 298.21875
+      },
+      "sourceId": "meteorite-293",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-293"
+    },
+    {
+      "id": "open-gta6-map:meteorite-294",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 323.78125,
+        "y": 297.25
+      },
+      "sourceId": "meteorite-294",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-294"
+    },
+    {
+      "id": "open-gta6-map:meteorite-295",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 374.21875,
+        "y": 427.40625
+      },
+      "sourceId": "meteorite-295",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-295"
+    },
+    {
+      "id": "open-gta6-map:meteorite-296",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 378.25,
+        "y": 427.0625
+      },
+      "sourceId": "meteorite-296",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-296"
+    },
+    {
+      "id": "open-gta6-map:meteorite-297",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragment",
+      "coordinates": {
+        "x": 382.8125,
+        "y": 427.875
+      },
+      "sourceId": "meteorite-297",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-297"
+    },
+    {
+      "id": "open-gta6-map:meteorite-298",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorid",
+      "coordinates": {
+        "x": 403.28125,
+        "y": 284.40625
+      },
+      "sourceId": "meteorite-298",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-298"
+    },
+    {
+      "id": "open-gta6-map:meteorite-299",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite",
+      "coordinates": {
+        "x": 418,
+        "y": 250.15625
+      },
+      "sourceId": "meteorite-299",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-299"
+    },
+    {
+      "id": "open-gta6-map:meteorite-300",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorito Monte Kalaga",
+      "coordinates": {
+        "x": 377.90625,
+        "y": 303.375
+      },
+      "sourceId": "meteorite-300",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-300"
+    },
+    {
+      "id": "open-gta6-map:meteorite-301",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite",
+      "coordinates": {
+        "x": 379.5,
+        "y": 312.84375
+      },
+      "sourceId": "meteorite-301",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-301"
+    },
+    {
+      "id": "open-gta6-map:meteorite-302",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite",
+      "coordinates": {
+        "x": 410.625,
+        "y": 225.90625
+      },
+      "sourceId": "meteorite-302",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-302"
+    },
+    {
+      "id": "open-gta6-map:meteorite-303",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "FeatherStone Islands",
+      "coordinates": {
+        "x": 357,
+        "y": 276.53125
+      },
+      "sourceId": "meteorite-303",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-303"
+    },
+    {
+      "id": "open-gta6-map:meteorite-304",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite",
+      "coordinates": {
+        "x": 337.59375,
+        "y": 316
+      },
+      "sourceId": "meteorite-304",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-304"
+    },
+    {
+      "id": "open-gta6-map:meteorite-305",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Second meteorite",
+      "coordinates": {
+        "x": 585.625,
+        "y": 565.65625
+      },
+      "sourceId": "meteorite-305",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-305"
+    },
+    {
+      "id": "open-gta6-map:meteorite-306",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Saint attaway islands",
+      "coordinates": {
+        "x": 412.46875,
+        "y": 244.0625
+      },
+      "sourceId": "meteorite-306",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-306"
+    },
+    {
+      "id": "open-gta6-map:meteorite-307",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite",
+      "coordinates": {
+        "x": 562.84375,
+        "y": 585.03125
+      },
+      "sourceId": "meteorite-307",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-307"
+    },
+    {
+      "id": "open-gta6-map:meteorite-308",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meterorite at the bottom of the sea bed.",
+      "coordinates": {
+        "x": 263.78125,
+        "y": 393.0625
+      },
+      "sourceId": "meteorite-308",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-308"
+    },
+    {
+      "id": "open-gta6-map:meteorite-309",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite next to one in pipe",
+      "coordinates": {
+        "x": 497.40625,
+        "y": 307.9375
+      },
+      "sourceId": "meteorite-309",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-309"
+    },
+    {
+      "id": "open-gta6-map:meteorite-310",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite",
+      "coordinates": {
+        "x": 379.25,
+        "y": 700.40625
+      },
+      "sourceId": "meteorite-310",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-310"
+    },
+    {
+      "id": "open-gta6-map:meteorite-311",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite",
+      "coordinates": {
+        "x": 538.40625,
+        "y": 339.75
+      },
+      "sourceId": "meteorite-311",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-311"
+    },
+    {
+      "id": "open-gta6-map:meteorite-312",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite",
+      "coordinates": {
+        "x": 539.8125,
+        "y": 343.9375
+      },
+      "sourceId": "meteorite-312",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-312"
+    },
+    {
+      "id": "open-gta6-map:meteorite-313",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Burg base meteorites",
+      "coordinates": {
+        "x": 241.84375,
+        "y": 722.4375
+      },
+      "sourceId": "meteorite-313",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-313"
+    },
+    {
+      "id": "open-gta6-map:meteorite-314",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite fragment near Facility 3",
+      "coordinates": {
+        "x": 208.3125,
+        "y": 408.21875
+      },
+      "sourceId": "meteorite-314",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-314"
+    },
+    {
+      "id": "open-gta6-map:meteorite-315",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Under Smoking Sticks",
+      "coordinates": {
+        "x": 370.28125,
+        "y": 295.78125
+      },
+      "sourceId": "meteorite-315",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-315"
+    },
+    {
+      "id": "open-gta6-map:meteorite-316",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Météorite 120",
+      "coordinates": {
+        "x": 403.84375,
+        "y": 314.3125
+      },
+      "sourceId": "meteorite-316",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-316"
+    },
+    {
+      "id": "open-gta6-map:meteorite-317",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Seflie Circle Meteor",
+      "coordinates": {
+        "x": 260.875,
+        "y": 451.1875
+      },
+      "sourceId": "meteorite-317",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-317"
+    },
+    {
+      "id": "open-gta6-map:meteorite-318",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite North Leonida Bay",
+      "coordinates": {
+        "x": 283.90625,
+        "y": 634.25
+      },
+      "sourceId": "meteorite-318",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-318"
+    },
+    {
+      "id": "open-gta6-map:meteorite-319",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite",
+      "coordinates": {
+        "x": 497.484375,
+        "y": 676.5
+      },
+      "sourceId": "meteorite-319",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-319"
+    },
+    {
+      "id": "open-gta6-map:meteorite-320",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "(trash)",
+      "coordinates": {
+        "x": 478.84375,
+        "y": 445.875
+      },
+      "sourceId": "meteorite-320",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-320"
+    },
+    {
+      "id": "open-gta6-map:meteorite-321",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite",
+      "coordinates": {
+        "x": 311.4375,
+        "y": 541.40625
+      },
+      "sourceId": "meteorite-321",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-321"
+    },
+    {
+      "id": "open-gta6-map:meteorite-322",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Machine Meteorite",
+      "coordinates": {
+        "x": 402.28125,
+        "y": 272.5
+      },
+      "sourceId": "meteorite-322",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-322"
+    },
+    {
+      "id": "open-gta6-map:meteorite-324",
+      "categoryId": "open-gta6-map:meteorite",
+      "name": "Meteorite Fragments (underwater, 2)",
+      "coordinates": {
+        "x": 225.21875,
+        "y": 727
+      },
+      "sourceId": "meteorite-324",
+      "sourceUrl": "https://fbritoferreira.github.io/gta6/?id=meteorite-324"
+    }
+  ]
+}

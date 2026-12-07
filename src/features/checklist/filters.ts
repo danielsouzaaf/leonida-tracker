@@ -10,7 +10,7 @@ type FilterStore = Filters & {
   setSort: (sortBy: SortOrder) => void
 }
 
-const key = 'leonida-tracker:filters:v1'
+const key = 'leonida-tracker:filters:community:v1'
 const schema = z.object({
   query: z.string(),
   categoryIds: z.array(z.string()).nullable(),

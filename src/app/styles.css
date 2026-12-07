@@ -52,14 +52,14 @@
 
 .tracker-map .map-glyph {
   display: grid;
-  width: 25px;
-  height: 25px;
+  width: 17px;
+  height: 17px;
   place-items: center;
-  border: 3px solid #18181b;
+  border: 2px solid #18181b;
   border-radius: 50%;
   background: var(--marker-color);
   color: #18181b;
-  font-size: 15px;
+  font-size: 12px;
   font-weight: 700;
   box-shadow: 0 1px 4px #09090b;
 }
@@ -77,4 +77,16 @@
   outline: 2px solid #fff;
   outline-offset: 2px;
   opacity: 1;
+}
+
+.tracker-map .tracker-cluster {
+  display: grid;
+  place-items: center;
+  border: 2px solid #e9d5ff;
+  border-radius: 50%;
+  background: #312047;
+  color: #faf5ff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 1px 5px #09090b;
 }

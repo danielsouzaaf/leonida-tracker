@@ -1,18 +1,32 @@
 import { useEffect, useMemo } from 'react'
 import { CRS, divIcon, latLngBounds } from 'leaflet'
-import { MapContainer, Marker, useMapEvents, ZoomControl } from 'react-leaflet'
+import {
+  ImageOverlay,
+  MapContainer,
+  Marker,
+  useMapEvents,
+  ZoomControl,
+} from 'react-leaflet'
+import MarkerClusterGroup from 'react-leaflet-cluster'
+import 'react-leaflet-cluster/dist/assets/MarkerCluster.css'
 import 'leaflet/dist/leaflet.css'
 import { dataset, mapViewStore, progressStore } from '../../app/data'
 import type { getChecklist } from '../checklist/model'
 import type { Collected } from '../progress/store'
 import type { Dataset } from '../../schemas/dataset'
 import { fromLeaflet, getMapBounds, toLeaflet } from './coordinates'
-import { DemoTerrain } from './DemoTerrain'
+import communityMap from '../../data/yanis-v18.webp'
 import { boundsPadding } from './view'
 
 const bounds = getMapBounds(dataset.map)
 const panBounds = latLngBounds(bounds).pad(boundsPadding)
-const { minZoom, maxZoom } = dataset.map
+const { minZoom, maxZoom, imageBounds } = dataset.map
+const artworkBounds = imageBounds
+  ? latLngBounds(
+      toLeaflet({ x: imageBounds.west, y: imageBounds.south }),
+      toLeaflet({ x: imageBounds.east, y: imageBounds.north }),
+    )
+  : latLngBounds(bounds)
 
 function MapEvents({
   focus,
@@ -29,7 +43,7 @@ function MapEvents({
 
   useEffect(() => {
     if (focus) {
-      const zoom = Math.min(maxZoom, Math.max(map.getZoom(), 2))
+      const zoom = Math.min(maxZoom, Math.max(map.getZoom(), 3))
       map.setView(toLeaflet(focus.coordinates), zoom, { animate: false })
     }
   }, [focus, map])
@@ -113,8 +127,24 @@ export function CollectibleMap({
   const view = mapViewStore.getState().view
   const initialView = view
     ? { center: toLeaflet(view), zoom: view.zoom }
-    : { bounds, boundsOptions: { padding: [12, 12] as [number, number] } }
+    : {
+        bounds: artworkBounds,
+        boundsOptions: { padding: [12, 12] as [number, number] },
+      }
   const isCollected = selected ? Object.hasOwn(collected, selected.id) : false
+
+  const markers = groups.flatMap(({ category, items }) =>
+    items.map((item) => (
+      <ItemMarker
+        key={item.id}
+        item={item}
+        category={category}
+        collected={Object.hasOwn(collected, item.id)}
+        selected={selectedId === item.id}
+        select={onSelect}
+      />
+    )),
+  )
 
   return (
     <section aria-label="Mapa de colecionáveis" className="min-w-0">
@@ -132,22 +162,64 @@ export function CollectibleMap({
           className="tracker-map z-0 h-[clamp(19rem,48svh,34rem)]"
         >
           <ZoomControl zoomInTitle="Aproximar" zoomOutTitle="Afastar" />
-          <DemoTerrain bounds={bounds} />
+          <ImageOverlay
+            url={communityMap}
+            bounds={artworkBounds}
+            alt="Mapa comunitário de Leonida"
+          />
           <MapEvents focus={focus} />
-          {groups.flatMap(({ category, items }) =>
-            items.map((item) => (
-              <ItemMarker
-                key={item.id}
-                item={item}
-                category={category}
-                collected={Object.hasOwn(collected, item.id)}
-                selected={selectedId === item.id}
-                select={onSelect}
-              />
-            )),
+          {markers.length > 8 ? (
+            <MarkerClusterGroup
+              animate={false}
+              disableClusteringAtZoom={3}
+              maxClusterRadius={32}
+              showCoverageOnHover={false}
+              iconCreateFunction={(group: { getChildCount: () => number }) =>
+                divIcon({
+                  html: String(group.getChildCount()),
+                  className: 'tracker-cluster',
+                  iconSize: [44, 44],
+                })
+              }
+            >
+              {markers}
+            </MarkerClusterGroup>
+          ) : (
+            markers
           )}
         </MapContainer>
       </div>
+      {!dataset.metadata.isDemo && (
+        <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+          Dados:{' '}
+          <a
+            className="underline"
+            href={dataset.metadata.source.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open GTA 6 Map
+          </a>
+          {' · Mapa: '}
+          <a
+            className="underline"
+            href="https://map.gtadb.org/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            YANIS V18, GTADB.ORG e colaboradores (recorte local)
+          </a>
+          {' · '}
+          <a
+            className="underline"
+            href={dataset.metadata.source.licenseUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            CC BY 4.0
+          </a>
+        </p>
+      )}
       {groups.length === 0 && (
         <p role="status" className="mt-3 text-zinc-300">
           Nenhum item corresponde aos filtros.
@@ -170,7 +242,8 @@ export function CollectibleMap({
                   : selectedGroup.category.name}
               </p>
               <p className="mt-1 text-xs text-zinc-400">
-                {selected.id} · {isCollected ? 'Coletado' : 'Pendente'}
+                {selected.sourceId ?? selected.id} ·{' '}
+                {isCollected ? 'Coletado' : 'Pendente'}
               </p>
             </div>
             <button

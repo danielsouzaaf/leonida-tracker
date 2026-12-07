@@ -1,6 +1,6 @@
 # Fontes de dados e mapa
 
-Investigação realizada em 6 de dezembro de 2026. A base técnica pode avançar com a [fixture demonstrativa](../tests/fixtures/demo-dataset.json). A importação real fica pendente da revisão da procedência dos registros, da validação de uma amostra no jogo e da escolha de um mapa compatível com permissões documentadas.
+A investigação começou em 6 de dezembro de 2026. O aplicativo usa um recorte comunitário de mensagens em garrafas e meteoritos. A [fixture demonstrativa](../tests/fixtures/demo-dataset.json) serve aos testes. A auditoria abaixo registra as verificações da camada e a decisão de aceitar posições comunitárias sujeitas a correções.
 
 | Fonte | Disponibilidade, formato e identificação | Permissão e decisão |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ O formato interno usa `{ x, y }`, com origem no canto superior esquerdo, `x` par
 2. Validar o formato externo com Zod e aceitar apenas categorias de colecionáveis verificadas. Usar IDs internos estáveis vinculados aos IDs de origem. Preservar aliases quando a fonte mudar de ID e manter progresso de registros removidos ou desconhecidos.
 3. Validar finitude e limites das coordenadas, categorias referenciadas e unicidade de IDs. Revisar coincidências de categoria, nome ou proximidade manualmente antes de consolidar registros. Dois itens podem ocupar o mesmo ponto.
 4. Conferir, em regiões distintas, uma amostra de pontos com IDs rastreáveis no jogo e na camada escolhida. Registrar pontos de referência e discrepâncias antes de aprovar o dataset. A orientação foi conferida por documentação. A precisão em jogo, a calibração com uma camada redistribuível, a cobertura por categoria e a auditoria integral de IDs e duplicatas seguem pendentes.
-5. Gerar JSON estático validado. Incorporar somente campos e assets com origem e autorização documentadas. Até essa aprovação, desenvolver com a fixture demonstrativa.
+5. Gerar JSON estático validado. Incorporar somente campos e assets com origem e autorização documentadas. Durante a revisão inicial, manter a fixture demonstrativa nos testes.
 
 ## Auditoria do candidato de produção
 
@@ -38,7 +38,7 @@ Cada ID interno usa `open-gta6-map:<id-da-origem>`, sem incorporar o nome, as co
 
 O **YANIS V18** é um candidato para a próxima verificação visual. O [repositório do GTADB](https://github.com/rolux/gtadb.org) autoriza uso dos tiles e orienta trabalhar com uma cópia do repositório. O [LICENSE-DATA da revisão consultada](https://github.com/rolux/gtadb.org/blob/2e9e194b497d7a1a7da4f2288c1065dc0b913e80/LICENSE-DATA) declara CC BY 4.0 para dados e imagens, salvo indicação em contrário. A atribuição inclui Yanis, GTADB e seus colaboradores. É preciso conferir o conteúdo das peças escolhidas e excluir fotografias ou miniaturas de terceiros que porventura façam parte do painel de referência. [Créditos do mosaico YANIS V18](https://gtasauce.com/map/credits)
 
-A [configuração da camada na revisão 2e9e194](https://github.com/rolux/gtadb.org/blob/2e9e194b497d7a1a7da4f2288c1065dc0b913e80/maps/maps.js) descreve uma grade de 32.768 metros com origem no centro e tiles de 256 px. No zoom 2, um tile abrange 64 unidades do Open GTA 6 Map. Todos os 326 pontos do recorte caem no intervalo declarado dos tiles YANIS V18 nesse zoom, em 38 células distintas. Esse teste verifica cobertura e orientação da grade. A inspeção visual de uma amostra sobre a arte está registrada abaixo. A conferência em jogo segue pendente.
+A [configuração da camada na revisão 2e9e194](https://github.com/rolux/gtadb.org/blob/2e9e194b497d7a1a7da4f2288c1065dc0b913e80/maps/maps.js) descreve uma grade de 32.768 metros com origem no centro e tiles de 256 px. No zoom 2, um tile abrange 64 unidades do Open GTA 6 Map. Todos os 326 pontos do recorte caem no intervalo declarado dos tiles YANIS V18 nesse zoom, em 38 células distintas. Esse teste verifica cobertura e orientação da grade. A inspeção visual de uma amostra sobre a arte está registrada abaixo. A conferência individual em jogo foi dispensada para o recorte inicial por decisão do projeto.
 
 ### Inspeção visual no YANIS V18
 
@@ -60,6 +60,12 @@ O [GTABase](https://www.gtabase.com/gta-6/map/?feature=meteorite) e o [GTA Walkt
 A comparação numérica com o NeonBay favorece a ordem nordeste do Open GTA 6 Map. Aplicando `gx = 32x − 16384` e `gy = 16384 − 32y`, `meteorite-022` fica em `(-7181, 1058)` e `meteorite-023` em `(-7172, 1080)`, em metros. O NeonBay mostra `(-7181, 1059)` para [Capri #2](https://neonbay.gg/map?point=cmwzt55gl002onv6y916ir9vl) e `(-7172, 1080)` para [Capri #3](https://neonbay.gg/map?point=cmwzt55gr002qnv6ykjwkcnwp). O segundo par coincide e o primeiro difere em 1 m. A origem independente das coordenadas do NeonBay não foi estabelecida, por isso a concordância corrobora o posicionamento publicado sem comprovar uma coleta distinta no jogo.
 
 Para Key Lento há um [vídeo público de Postmode](https://www.youtube.com/watch?v=gOQGanj5iMg), com [índice das coletas por tempo](https://gta6tldr.com/video/gOQGanj5iMg/all-6-bottled-notes-locations-in-shoeless-keys) e [descrições das ilhas e dos números das garrafas](https://gta6bugs.com/easter-eggs/messages-in-bottles-shoeless-keys). A referência reforça a presença da coleção na região. Os números da narrativa, a ordem do vídeo e os IDs da fonte não devem ser tratados como equivalentes automaticamente. A conferência ainda precisa associar a imagem do mapa em jogo ao objeto coletado. Para a amostra ao norte, falta evidência vinculada ao barco virado de `meteorite-043`. O par de Capri não exige investigação de duplicidade por proximidade. Essa evidência pode vir de capturas ou vídeos públicos que mostrem a posição e a coleta.
+
+### Recorte em uso
+
+O catálogo ativo está em [src/data/collectibles.json](../src/data/collectibles.json) e conserva os IDs e coordenadas dos 326 registros importados. Por decisão do projeto, a conferência individual em jogo foi dispensada para a liberação inicial. As posições são comunitárias e corrigíveis. Para corrigir uma localização, registrar a evidência e a alteração, atualizar a versão do dataset e preservar o ID do colecionável. O progresso é vinculado ao ID, independente da posição. IDs da demonstração continuam preservados nos backups, fora dos contadores do novo catálogo.
+
+A camada local é um mosaico YANIS V18, © 2025–2026 GTADB.ORG e colaboradores, sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) conforme o [LICENSE-DATA da revisão](https://github.com/rolux/gtadb.org/blob/2e9e194b497d7a1a7da4f2288c1065dc0b913e80/LICENSE-DATA). Foram usados os JPEGs do zoom 2, linhas 2 a 12 e colunas 2 a 9, da revisão `2e9e194b497d7a1a7da4f2288c1065dc0b913e80`. O mosaico foi recortado em `[640, 640, 2520, 3200]` pixels para excluir o painel de referência e codificado em WebP (1880 × 2560). Cada unidade interna equivale a quatro pixels do zoom 2. Os limites da imagem são `x = 160…630` e `y = 160…800`. O download da camada e do catálogo ocorre a partir do próprio aplicativo, que exibe os créditos das duas fontes.
 
 ### Reprodução local
 

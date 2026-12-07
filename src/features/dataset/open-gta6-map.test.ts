@@ -58,12 +58,12 @@ it('preserves source IDs, orientation and precision and labels the output as a c
   expect(dataset.map).toMatchObject({ width: 1024, height: 1024 })
 })
 
-it('preserves IDs across revisions and different input ordering', () => {
+it('preserves IDs across revisions, location corrections and different input ordering', () => {
   const before = importOpenGta6Map(input).dataset
   const after = importOpenGta6Map({
     ...input,
     revision: 'b'.repeat(40),
-    locations: [service, { ...point, name: 'Nome corrigido' }],
+    locations: [service, { ...point, name: 'Nome corrigido', x: 21 }],
   }).dataset
   expect(after.collectibles[0].id).toBe(before.collectibles[0].id)
   expect(after.metadata.datasetVersion).not.toBe(before.metadata.datasetVersion)

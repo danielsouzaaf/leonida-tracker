@@ -32,11 +32,28 @@ export const mapConfigSchema = z
     height: z.number().positive(),
     minZoom: z.number(),
     maxZoom: z.number(),
+    imageBounds: z
+      .object({
+        west: z.number().nonnegative(),
+        north: z.number().nonnegative(),
+        east: z.number().positive(),
+        south: z.number().positive(),
+      })
+      .optional(),
     tileSize: z.int().positive().optional(),
     tileUrl: z.string().min(1).optional(),
     imageUrl: z.string().min(1).optional(),
     coordinateSystem: z.string().min(1),
   })
+  .refine(
+    ({ imageBounds, width, height }) =>
+      !imageBounds ||
+      (imageBounds.west < imageBounds.east &&
+        imageBounds.north < imageBounds.south &&
+        imageBounds.east <= width &&
+        imageBounds.south <= height),
+    { path: ['imageBounds'], message: 'Limites da imagem inválidos' },
+  )
   .refine(({ minZoom, maxZoom }) => minZoom <= maxZoom, {
     path: ['maxZoom'],
     message: 'O zoom máximo deve ser maior ou igual ao mínimo',
@@ -54,7 +71,7 @@ export const datasetSchema = z
         datasetVersion: z.string().min(1),
         isDemo: z.literal(false),
         label: z.string().min(1),
-        reviewStatus: z.literal('candidate'),
+        reviewStatus: z.enum(['candidate', 'community']),
         source: z.object({
           name: z.string().min(1),
           url: z.httpUrl(),
@@ -70,7 +87,19 @@ export const datasetSchema = z
     categories: z.array(categorySchema),
     collectibles: z.array(collectibleSchema),
   })
-  .superRefine(({ categories, collectibles, map }, ctx) => {
+  .superRefine(({ metadata, categories, collectibles, map }, ctx) => {
+    if (
+      !metadata.isDemo &&
+      metadata.reviewStatus === 'community' &&
+      !map.imageBounds
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['map', 'imageBounds'],
+        message: 'O mapa comunitário deve indicar a cobertura da imagem',
+      })
+    }
+
     const categoryIds = new Set<string>()
     categories.forEach(({ id }, index) => {
       if (categoryIds.has(id)) {
@@ -106,6 +135,20 @@ export const datasetSchema = z
           code: 'custom',
           path: ['collectibles', index, 'coordinates'],
           message: 'Coordenadas fora do mapa',
+        })
+      }
+      const coverage = map.imageBounds
+      if (
+        coverage &&
+        (x < coverage.west ||
+          x > coverage.east ||
+          y < coverage.north ||
+          y > coverage.south)
+      ) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['collectibles', index, 'coordinates'],
+          message: 'Coordenadas fora da cobertura da imagem',
         })
       }
     })

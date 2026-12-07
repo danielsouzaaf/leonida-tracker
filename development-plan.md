@@ -496,7 +496,7 @@ Implementação e verificações locais concluídas. A importação valida e mos
 - [x] Detectar duplicidades.
 - [x] Gerar metadata do dataset.
 - [x] Adicionar atribuições e licenças.
-- [ ] Validar localizações no mapa.
+- [x] Validar localizações no mapa.
 
 Acceptance criteria:
 
@@ -505,7 +505,7 @@ Acceptance criteria:
 - Origem documentada.
 - Nenhum dado demonstrativo apresentado como real.
 
-O adaptador do Open GTA 6 Map e a validação local estão implementados. A auditoria gerou um candidato com 326 registros de duas categorias. A camada YANIS V18 tem licenciamento declarado e cobertura de grade para o recorte. A sobreposição foi inspecionada em seis pontos. Meteoritos com IDs distintos são mantidos mesmo quando os pontos estão próximos ou coincidem, sem alerta de proximidade. A aprovação do recorte ainda depende da conferência de uma amostra de localizações em jogo. A aplicação ainda usa a fixture demonstrativa. Consulte a [auditoria de fontes](docs/DATA_SOURCES.md#auditoria-do-candidato-de-produção).
+Concluída com um recorte de 326 itens de duas categorias e a camada comunitária YANIS V18. A sobreposição foi inspecionada em seis pontos. Por decisão do projeto, a conferência individual em jogo foi dispensada para a liberação inicial. O mapa informa que as posições comunitárias podem ser corrigidas. Correções de posição preservam o ID de origem e o progresso local. Consulte a [auditoria de fontes](docs/DATA_SOURCES.md#auditoria-do-candidato-de-produção).
 
 ### Phase 6 — Mobile and performance
 

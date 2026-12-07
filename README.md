@@ -1,6 +1,6 @@
 # Leonida Tracker
 
-Aplicação web estática para acompanhar colecionáveis de GTA VI. A versão atual oferece mapa interativo e checklist com dados sintéticos de demonstração. As duas visualizações compartilham busca, filtros e progresso. O navegador restaura a posição, o zoom e os filtros ao recarregar.
+Aplicação web estática para acompanhar colecionáveis de GTA VI. A versão atual oferece mapa interativo e checklist com um recorte comunitário de meteoritos e mensagens em garrafas. As posições podem ser corrigidas com o uso. As duas visualizações compartilham busca, filtros e progresso. O navegador restaura a posição, o zoom e os filtros ao recarregar.
 
 ## Desenvolvimento local
 

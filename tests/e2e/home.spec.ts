@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('shows the demo screen without horizontal overflow on mobile', async ({
+test('shows the community map without horizontal overflow on mobile', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 800 })
@@ -8,7 +8,14 @@ test('shows the demo screen without horizontal overflow on mobile', async ({
   await expect(
     page.getByRole('heading', { name: 'Leonida Tracker' }),
   ).toBeVisible()
-  await expect(page.getByText('Dados sintéticos de demonstração')).toBeVisible()
+  await expect(
+    page.getByText(/Mapa comunitário · As localizações/),
+  ).toBeVisible()
+  const map = page.getByRole('img', { name: 'Mapa comunitário de Leonida' })
+  await expect(map).toBeVisible()
+  await expect
+    .poll(() => map.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBe(1880)
   const hasOverflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth,
   )
@@ -21,7 +28,7 @@ test('marks, restores, filters, unmarks and undoes a checklist item', async ({
   await page.goto('/')
   await page.getByRole('button', { name: 'Checklist', exact: true }).click()
   const item = page.getByRole('checkbox', {
-    name: 'Item de demonstração 1',
+    name: 'Message in a Bottle 1',
     exact: true,
   })
   const progress = page.getByRole('progressbar', { name: 'Progresso geral' })
@@ -35,13 +42,13 @@ test('marks, restores, filters, unmarks and undoes a checklist item', async ({
   const hide = page.getByRole('checkbox', { name: 'Ocultar coletados' })
   await hide.check()
   await expect(item).toHaveCount(0)
-  await expect(progress).toHaveAttribute('max', '2')
+  await expect(progress).toHaveAttribute('max', '326')
   await hide.uncheck()
 
   const search = page.getByRole('searchbox', { name: 'Buscar colecionáveis' })
-  await search.fill('area de teste a')
+  await search.fill('message-bottle-002')
   await expect(
-    page.getByRole('checkbox', { name: 'Item de demonstração 2', exact: true }),
+    page.getByRole('checkbox', { name: 'Message in a Bottle 2', exact: true }),
   ).toHaveCount(0)
   await item.uncheck()
   await expect(progress).toHaveAttribute('value', '0')
@@ -53,7 +60,7 @@ test('marks, restores, filters, unmarks and undoes a checklist item', async ({
   await expect(
     page.getByText('Nenhum item corresponde aos filtros.'),
   ).toBeVisible()
-  await expect(progress).toHaveAttribute('max', '2')
+  await expect(progress).toHaveAttribute('max', '326')
 })
 
 test('shares progress and filters with the map and restores the viewport', async ({
@@ -61,12 +68,17 @@ test('shares progress and filters with the map and restores the viewport', async
 }) => {
   await page.setViewportSize({ width: 360, height: 800 })
   await page.goto('/')
+  await expect(page.locator('.tracker-cluster').first()).toBeVisible()
+  await page
+    .getByRole('searchbox', { name: 'Buscar colecionáveis' })
+    .fill('message-bottle-00')
+
   const first = page.getByRole('button', {
-    name: 'Item de demonstração 1',
+    name: 'Message in a Bottle 1',
     exact: true,
   })
   const second = page.getByRole('button', {
-    name: 'Item de demonstração 2',
+    name: 'Message in a Bottle 2',
     exact: true,
   })
   await expect(first).toBeVisible()
@@ -74,15 +86,15 @@ test('shares progress and filters with the map and restores the viewport', async
 
   await page.getByRole('button', { name: 'Checklist', exact: true }).click()
   const checkbox = page.getByRole('checkbox', {
-    name: 'Item de demonstração 1',
+    name: 'Message in a Bottle 1',
     exact: true,
   })
   await checkbox.check()
   await page
-    .getByRole('button', { name: 'Localizar Item de demonstração 1 no mapa' })
+    .getByRole('button', { name: 'Localizar Message in a Bottle 1 no mapa' })
     .click()
   await expect(
-    page.getByRole('heading', { name: 'Item de demonstração 1', exact: true }),
+    page.getByRole('heading', { name: 'Message in a Bottle 1', exact: true }),
   ).toBeVisible()
   const unmark = page.getByRole('button', { name: 'Desmarcar como coletado' })
   const view = () =>
@@ -109,17 +121,19 @@ test('shares progress and filters with the map and restores the viewport', async
   await expect(first).toHaveCount(0)
   await page
     .getByRole('searchbox', { name: 'Buscar colecionáveis' })
-    .fill('area de teste b')
+    .fill('message-bottle-003')
   await page.reload()
   await expect(
     page.getByRole('checkbox', { name: 'Ocultar coletados' }),
   ).toBeChecked()
   await expect(
     page.getByRole('searchbox', { name: 'Buscar colecionáveis' }),
-  ).toHaveValue('area de teste b')
+  ).toHaveValue('message-bottle-003')
   await expect(first).toHaveCount(0)
   await expect(second).toBeAttached()
-  await page.getByRole('searchbox', { name: 'Buscar colecionáveis' }).clear()
+  await page
+    .getByRole('searchbox', { name: 'Buscar colecionáveis' })
+    .fill('message-bottle-00')
   await page.getByRole('checkbox', { name: 'Ocultar coletados' }).uncheck()
   await expect.poll(markerPosition).toEqual(beforePosition)
 
@@ -132,19 +146,59 @@ test('opens marker details with the keyboard and changes zoom on desktop', async
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('/')
+  await page
+    .getByRole('searchbox', { name: 'Buscar colecionáveis' })
+    .fill('message-bottle-003')
+
   const marker = page.getByRole('button', {
-    name: 'Item de demonstração 2',
+    name: 'Message in a Bottle 2',
     exact: true,
   })
   await marker.focus()
   await page.keyboard.press('Enter')
   await expect(
-    page.getByRole('heading', { name: 'Item de demonstração 2' }),
+    page.getByRole('heading', { name: 'Message in a Bottle 2' }),
   ).toBeVisible()
   const firstPosition = await marker.boundingBox()
   await page.getByRole('button', { name: 'Aproximar' }).click()
   await expect.poll(() => marker.boundingBox()).not.toEqual(firstPosition)
   await expect(
-    page.getByRole('heading', { name: 'Item de demonstração 2' }),
+    page.getByRole('heading', { name: 'Message in a Bottle 2' }),
   ).toBeVisible()
+})
+
+test('keeps demonstration progress when a real collectible is marked', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const key = 'leonida-tracker:progress:v1'
+    if (localStorage.getItem(key)) return
+    const collectedAt = '2026-12-06T12:00:00Z'
+    localStorage.setItem(
+      key,
+      JSON.stringify({
+        schemaVersion: 1,
+        datasetVersion: 'demo-1',
+        updatedAt: collectedAt,
+        collected: {
+          'demo-item-1': { collectibleId: 'demo-item-1', collectedAt },
+        },
+      }),
+    )
+  })
+  await page.goto('/')
+  const progress = page.getByRole('progressbar', { name: 'Progresso geral' })
+  await expect(progress).toHaveAttribute('value', '0')
+  await page.getByRole('button', { name: 'Checklist', exact: true }).click()
+  await page
+    .getByRole('checkbox', { name: 'Message in a Bottle 1', exact: true })
+    .check()
+  await expect(progress).toHaveAttribute('value', '1')
+  const saved = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('leonida-tracker:progress:v1')!),
+  )
+  expect(Object.keys(saved.collected)).toEqual([
+    'demo-item-1',
+    'open-gta6-map:message-bottle-002',
+  ])
 })

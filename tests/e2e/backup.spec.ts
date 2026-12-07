@@ -5,8 +5,8 @@ const backup = {
   datasetVersion: 'demo-previous',
   updatedAt: '2026-12-06T12:00:00Z',
   collected: {
-    'demo-item-2': {
-      collectibleId: 'demo-item-2',
+    'open-gta6-map:message-bottle-003': {
+      collectibleId: 'open-gta6-map:message-bottle-003',
       collectedAt: '2026-12-06T12:00:00Z',
     },
     'unknown-item': {
@@ -29,7 +29,7 @@ test('downloads and restores a backup in a fresh browser context', async ({
   await page.goto('/')
   await page.getByRole('button', { name: 'Checklist', exact: true }).click()
   await page
-    .getByRole('checkbox', { name: 'Item de demonstração 1', exact: true })
+    .getByRole('checkbox', { name: 'Message in a Bottle 1', exact: true })
     .check()
   await page.getByText('Backup do progresso', { exact: true }).click()
   const downloadPromise = page.waitForEvent('download')
@@ -69,11 +69,11 @@ test('previews unknown items, rejects invalid files and confirms destructive act
   await page.goto('/')
   await page.getByRole('button', { name: 'Checklist', exact: true }).click()
   const first = page.getByRole('checkbox', {
-    name: 'Item de demonstração 1',
+    name: 'Message in a Bottle 1',
     exact: true,
   })
   const second = page.getByRole('checkbox', {
-    name: 'Item de demonstração 2',
+    name: 'Message in a Bottle 2',
     exact: true,
   })
   await first.check()

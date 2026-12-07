@@ -1,14 +1,18 @@
-import { useRef, useState } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import { useStore } from 'zustand'
 import { Checklist } from '../features/checklist/Checklist'
 import { FilterPanel } from '../features/checklist/FilterPanel'
 import { useFilters } from '../features/checklist/filters'
 import { getChecklist } from '../features/checklist/model'
-import { CollectibleMap } from '../features/map/CollectibleMap'
 import { BackupPanel } from '../features/progress/BackupPanel'
 import { getProgress } from '../features/progress/model'
 import { ProgressSummary } from '../features/progress/ProgressSummary'
 import { dataset, progressStore } from './data'
+
+const CollectibleMap = lazy(async () => {
+  const { CollectibleMap } = await import('../features/map/CollectibleMap')
+  return { default: CollectibleMap }
+})
 
 export function App() {
   const collected = useStore(progressStore, (state) => state.progress.collected)
@@ -39,13 +43,15 @@ export function App() {
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           Leonida Tracker
         </h1>
-        {dataset.metadata.isDemo && (
-          <p className="mt-2 text-sm text-pink-300">{dataset.metadata.label}</p>
-        )}
+        <p className="mt-2 text-sm text-pink-300">
+          {dataset.metadata.label}
+          {!dataset.metadata.isDemo &&
+            ' · As localizações podem ser corrigidas com o uso.'}
+        </p>
         <nav
           ref={viewNav}
           aria-label="Visualização"
-          className="mt-4 flex gap-2"
+          className="mt-4 flex flex-wrap gap-2"
         >
           {(['map', 'checklist'] as const).map((option) => (
             <button
@@ -100,13 +106,24 @@ export function App() {
           <BackupPanel />
         </aside>
         {view === 'map' ? (
-          <CollectibleMap
-            groups={groups}
-            collected={collected}
-            selectedId={selectedId}
-            focusId={focusId}
-            onSelect={setSelectedId}
-          />
+          <Suspense
+            fallback={
+              <p
+                role="status"
+                className="h-[clamp(19rem,48svh,34rem)] p-4 text-sm text-zinc-300"
+              >
+                Carregando mapa…
+              </p>
+            }
+          >
+            <CollectibleMap
+              groups={groups}
+              collected={collected}
+              selectedId={selectedId}
+              focusId={focusId}
+              onSelect={setSelectedId}
+            />
+          </Suspense>
         ) : (
           <Checklist groups={groups} collected={collected} onLocate={locate} />
         )}
